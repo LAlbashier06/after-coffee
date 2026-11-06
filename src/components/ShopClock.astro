@@ -1,0 +1,81 @@
+---
+import '@fontsource-variable/geist';
+interface Props { placement?: 'visit' | 'header' | 'footer' }
+const { placement = 'visit' } = Astro.props;
+const compact = placement !== 'visit';
+const infoId = `shop-clock-${placement}-info`;
+---
+<button class:list={['shop-clock', { 'clock-compact': compact }]} data-shop-clock={placement} type="button" aria-label={`After Coffee${compact ? ` ${placement}` : ''} clock and opening status`} aria-expanded="false" aria-controls={infoId} disabled>
+  <img class="shop-clock-logo" src="/images/after-coffee-emblem.jpg" width="176" height="176" alt="After Coffee emblem" loading="lazy"/>
+  <span class="shop-clock-face" id={infoId} aria-hidden="true">
+    <span class="clock-city">Manila time</span>
+    <time data-shop-time></time>
+    <strong data-shop-status></strong>
+    <span class="clock-day" data-shop-day></span>
+    <span class="clock-schedule">Regular shop hours</span>
+  </span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-shop-clock]').forEach(clock => {
+  const face = clock.querySelector<HTMLElement>('.shop-clock-face')!;
+  const time = clock.querySelector<HTMLTimeElement>('[data-shop-time]')!;
+  const status = clock.querySelector<HTMLElement>('[data-shop-status]')!;
+  const day = clock.querySelector<HTMLElement>('[data-shop-day]')!;
+  const format = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit', second: '2-digit' });
+  const hours = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Manila', weekday: 'long', hour: '2-digit', hourCycle: 'h23' });
+  let timer: ReturnType<typeof setInterval> | undefined;
+  let hovering = false;
+  const update = () => {
+    const now = new Date();
+    const parts = hours.formatToParts(now);
+    const weekday = parts.find(part => part.type === 'weekday')!.value;
+    const hour = Number(parts.find(part => part.type === 'hour')!.value);
+    const open = weekday !== 'Sunday' && hour >= 15 && hour < 23;
+    time.textContent = format.format(now);
+    time.dateTime = now.toISOString();
+    status.textContent = open ? 'Open now' : 'Closed now';
+    day.textContent = weekday === 'Sunday' ? 'Sunday · Closed today' : open ? `${weekday} · Until 11 PM` : `${weekday} · 3–11 PM`;
+  };
+  const show = (open: boolean) => {
+    clearInterval(timer);
+    clock.dataset.open = String(open);
+    clock.setAttribute('aria-expanded', String(open));
+    face.setAttribute('aria-hidden', String(!open));
+    if (open) { update(); timer = setInterval(update, 1000); }
+  };
+  clock.disabled = false;
+  clock.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') { hovering = true; show(true); } });
+  clock.addEventListener('pointerleave', event => { if (event.pointerType !== 'touch') { hovering = false; if (!clock.matches(':focus-visible')) show(false); } });
+  clock.addEventListener('focus', () => { if (clock.matches(':focus-visible')) { clock.dataset.keyboard = 'true'; show(true); } });
+  clock.addEventListener('blur', () => { delete clock.dataset.keyboard; show(false); });
+  clock.addEventListener('click', () => { if (!hovering) show(clock.getAttribute('aria-expanded') !== 'true'); });
+  clock.addEventListener('keydown', event => { if (event.key === 'Escape') show(false); });
+  document.addEventListener('pointerdown', event => { if (!clock.contains(event.target as Node)) show(false); });
+  });
+</script>
+
+<style>
+  .shop-clock{position:relative;display:block;width:176px;aspect-ratio:1;margin-top:28px;padding:0;border-radius:50%;background:var(--ui-surface);color:var(--ui-ink);isolation:isolate}
+  .shop-clock:disabled{opacity:1;cursor:default}
+  .shop-clock :global(.shop-clock-logo){position:static;width:100%;height:100%;margin:0;padding:12px;mix-blend-mode:normal;transform:rotate(0) scale(1);opacity:1}
+  .shop-clock-face{position:absolute;inset:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);border-radius:50%;font-family:'Geist Variable',var(--sans);font-weight:500;opacity:0;visibility:hidden;transform:translateY(8px) scale(.96);pointer-events:none;text-align:center}
+  .clock-city{font-size:9px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+  time{font-size:22px;font-weight:600;letter-spacing:-.065em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+  strong{padding:4px 10px;border-radius:20px;background:var(--ui-surface-alt);font-size:13px;font-weight:650;line-height:1.2;color:var(--ui-active)}
+  .clock-day,.clock-schedule{font-size:10px;line-height:1.3}
+  .clock-schedule{font-size:9px;color:var(--accent)}
+  .shop-clock-face>*{transform:translateY(5px);opacity:0}
+  .shop-clock[data-open=true] .shop-clock-face>*{transform:translateY(0);opacity:1}
+  .shop-clock[data-open=true] :global(.shop-clock-logo){opacity:0;transform:rotate(18deg) scale(.94)}
+  .shop-clock[data-open=true] .shop-clock-face{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+  @media(prefers-reduced-motion:no-preference){.shop-clock:not([data-keyboard=true]) :is(.shop-clock-logo,.shop-clock-face),.shop-clock:not([data-keyboard=true]) .shop-clock-face>*{transition:transform 220ms cubic-bezier(.23,1,.32,1),opacity 180ms ease-out}.shop-clock[data-open=true]:not([data-keyboard=true]) .shop-clock-face>time{transition-delay:25ms}.shop-clock[data-open=true]:not([data-keyboard=true]) .shop-clock-face>strong{transition-delay:50ms}.shop-clock[data-open=true]:not([data-keyboard=true]) .clock-day{transition-delay:75ms}}
+  @media(max-width:700px){.shop-clock{width:136px;margin-top:24px}.shop-clock :global(.shop-clock-logo){padding:10px}.shop-clock-face{inset:6px;gap:5px}time{font-size:18px}strong{font-size:12px;padding:3px 9px}.clock-city,.clock-day{font-size:9px}.clock-schedule{font-size:8px}}
+  .clock-compact{width:46px;height:46px;flex-shrink:0;margin:0;z-index:5;background:transparent}
+  .clock-compact :global(.shop-clock-logo){padding:0;border-radius:50%}
+  .clock-compact .shop-clock-face{inset:auto;top:calc(100% + 12px);left:0;width:192px;min-height:162px;padding:20px 16px;gap:8px;border:1px solid var(--ui-line);border-radius:18px;background:var(--ui-surface);box-shadow:0 12px 28px #331b221f;transform-origin:23px -12px;transform:translateY(-5px) scale(.96)}
+  .clock-compact time{font-size:23px}.clock-compact strong{font-size:13px}.clock-compact .clock-city,.clock-compact .clock-day{font-size:10px}.clock-compact .clock-schedule{font-size:9px}
+  .clock-compact[data-open=true] :global(.shop-clock-logo){opacity:1;transform:rotate(25deg) scale(1.08)}
+  .clock-compact[data-shop-clock=footer] .shop-clock-face{top:auto;bottom:calc(100% + 12px);left:auto;right:0;transform-origin:calc(100% - 23px) calc(100% + 12px);transform:translateY(5px) scale(.96)}
+  .clock-compact[data-open=true] .shop-clock-face{transform:translateY(0) scale(1)}
+</style>

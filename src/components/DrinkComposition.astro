@@ -1,0 +1,8 @@
+---
+interface Props { id: string; name: string; composition: string[] | null; food?: boolean }
+const { id, name, composition, food = false } = Astro.props;
+---
+<div class="drink-composition" id={`${id}-composition`} role="region" aria-label={`${name} composition`}>
+  <p class="composition-label">{food ? 'In your dish' : 'In your cup'}</p>
+  {composition ? <ul class="composition-list">{composition.map(ingredient => <li>{ingredient}</li>)}</ul> : <p class="composition-pending">Composition details coming soon.<br/>Ask the shop for ingredients.</p>}
+</div>

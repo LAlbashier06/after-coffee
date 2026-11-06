@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+work/
+test-results/
+playwright-report/
+.playwright-mcp/
+outputs/
+.codex/
+.freebuff/
+.netlify/

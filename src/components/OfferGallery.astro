@@ -1,0 +1,89 @@
+---
+import PhotoViewer from './PhotoViewer.astro';
+interface Photo { src: string; alt: string; width: number; height: number }
+interface Props { id: string; label: string; photos: Photo[]; shape?: 'box' | 'cart' | 'table' | 'detail' }
+const { id, label, photos, shape = 'box' } = Astro.props;
+---
+
+<div class={`offer-gallery gallery-${shape}`} data-offer-gallery role="region" aria-label={`${label} photos`}>
+  <div class="gallery-stage" id={`${id}-stage`}>
+    {photos.map((photo, index) => <button class="gallery-photo" data-photo-depth type="button" data-gallery-zoom={`${photo.src}-1280.webp`} hidden={index !== 0} aria-label={`Enlarge photo: ${photo.alt}`} aria-haspopup="dialog" aria-controls={`${id}-viewer`} disabled><span class="photo-depth-plane">
+      <img src={`${photo.src}-640.webp`} srcset={`${photo.src}-640.webp 640w, ${photo.src}-1280.webp 1280w`} sizes={shape === 'detail' ? '(max-width: 700px) 90vw, 32vw' : '(max-width: 700px) 90vw, 60vw'} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async"/>
+      <span class="photo-depth-glint" aria-hidden="true"></span></span></button>)}
+  </div>
+  <div class="gallery-caption">
+    <span>{label}</span>
+    <div class="gallery-controls">
+      <button type="button" data-gallery-step="-1" aria-label={`Previous ${label.toLowerCase()} photo`} aria-controls={`${id}-stage`}>←</button>
+      <span class="gallery-count" role="status" aria-live="polite" aria-atomic="true"><span class="sr-only">Photo </span><span data-gallery-count>01</span> / {String(photos.length).padStart(2, '0')}</span>
+      <button type="button" data-gallery-step="1" aria-label={`Next ${label.toLowerCase()} photo`} aria-controls={`${id}-stage`}>→</button>
+    </div>
+  </div>
+  <div class="gallery-thumbnails" role="group" aria-label={`Choose photo: ${label}`}>
+    {photos.map((photo, index) => <button type="button" data-gallery-index={index} aria-current={index === 0 ? 'true' : 'false'} aria-controls={`${id}-stage`} aria-label={`${label}, photo ${index + 1}: ${photo.alt}`} disabled>
+      <img src={`${photo.src}-160.webp`} width="80" height="64" alt="" loading="lazy" decoding="async"/>
+    </button>)}
+  </div>
+  <PhotoViewer id={`${id}-viewer`} label={`${label} enlarged photo`} title={label} photos={photos.map(photo => ({ src: `${photo.src}-1280.webp`, alt: photo.alt }))}/>
+</div>
+
+<script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-offer-gallery]').forEach(gallery => {
+    const panels = [...gallery.querySelectorAll<HTMLElement>('.gallery-photo')];
+    const thumbnails = [...gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-index]')];
+    const rail = gallery.querySelector<HTMLElement>('.gallery-thumbnails')!;
+    const count = gallery.querySelector<HTMLElement>('[data-gallery-count]')!;
+    const viewer = gallery.querySelector<HTMLDialogElement>('[data-photo-viewer]')!;
+    gallery.querySelectorAll<HTMLButtonElement>('button[disabled]').forEach(button => button.disabled = false);
+    gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-zoom]').forEach((button, index) => button.addEventListener('click', () => {
+      viewer.dispatchEvent(new CustomEvent('photo:open', { detail: index }));
+    }));
+    let current = 0;
+    const show = (index: number) => {
+      current = (index + panels.length) % panels.length;
+      panels.forEach((panel, i) => { panel.getAnimations().forEach(animation => animation.cancel()); panel.hidden = i !== current; });
+      panels.forEach(panel => panel.dispatchEvent(new Event('photochange')));
+      thumbnails.forEach((thumbnail, i) => thumbnail.setAttribute('aria-current', String(i === current)));
+      count.textContent = String(current + 1).padStart(2, '0');
+      const selected = thumbnails[current];
+      rail.scrollTo({ left: selected.offsetLeft - (rail.clientWidth - selected.clientWidth) / 2, behavior: 'instant' });
+      if (!reducedMotion.matches) panels[current].animate([{ opacity: .35, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' });
+    };
+    thumbnails.forEach((thumbnail, index) => thumbnail.addEventListener('click', () => show(index)));
+    gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-step]').forEach(button => button.addEventListener('click', () => show(current + Number(button.dataset.galleryStep))));
+  });
+</script>
+
+<style>
+  .offer-gallery { min-width: 0; }
+  .gallery-stage { position: relative; overflow: hidden; background: var(--line); aspect-ratio: 5 / 4; }
+  .gallery-cart .gallery-stage { aspect-ratio: 4 / 5; }
+  .gallery-table .gallery-stage { aspect-ratio: 4 / 3; }
+  .gallery-detail .gallery-stage { aspect-ratio: 1; }
+  .gallery-photo { display: block; width: 100%; height: 100%; position: relative; padding: 0; background: transparent; cursor: zoom-in; }
+  .gallery-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 63%; }
+  .gallery-box .gallery-photo img { object-position: center; }
+  .gallery-stage:focus-within { outline: 3px solid currentColor; outline-offset: 4px; }
+  .gallery-photo:focus-visible { outline-offset: -7px; }
+  .gallery-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; font-size: 13px; line-height: 1.5; }
+  .gallery-controls { display: none; align-items: center; flex-shrink: 0; gap: 8px; }
+  :global(.js) .gallery-controls { display: flex; }
+  .gallery-controls button { display: grid; place-items: center; background: transparent; border: 1px solid currentColor; color: inherit; border-radius: 50%; width: 44px; height: 44px; font-size: 20px; }
+  .gallery-controls button:hover { background: var(--paper); color: var(--ink); }
+  .gallery-controls button:active { transform: scale(.94); }
+  .gallery-count { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .gallery-thumbnails { position: relative; display: flex; gap: 10px; overflow-x: auto; padding: 5px 5px 12px; scrollbar-width: thin; scrollbar-color: currentColor transparent; }
+  .gallery-thumbnails button { display: block; flex: 0 0 68px; border: 2px solid transparent; padding: 3px; border-radius: 3px; opacity: .65; background: transparent; }
+  .gallery-thumbnails img { width: 100%; height: 54px; object-fit: cover; }
+  .gallery-thumbnails button[aria-current=true] { border-color: currentColor; opacity: 1; }
+  .gallery-thumbnails button:hover, .gallery-thumbnails button:focus-visible { opacity: 1; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .gallery-thumbnails button { transition: opacity 180ms; }
+  }
+  @media (max-width: 700px) {
+    .gallery-caption { font-size: 12px; gap: 8px; }
+    .gallery-controls { gap: 6px; }
+    .gallery-thumbnails button { flex-basis: 60px; }
+  }
+</style>

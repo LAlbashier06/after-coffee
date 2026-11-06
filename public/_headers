@@ -1,0 +1,18 @@
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/dm-sans-ce21d6bd.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/newsreader-594fa0db.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/newsreader-italic-203b447f.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/api/guestbook
+  Cache-Control: no-store
+  Netlify-CDN-Cache-Control: no-store

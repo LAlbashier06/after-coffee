@@ -1,0 +1,68 @@
+[
+  {
+    "id": "double-pain-au-chocolat",
+    "name": "Double Pain Au Chocolat",
+    "kind": "double-chocolate",
+    "motion": "roll"
+  },
+  {
+    "id": "strawberry-danish",
+    "name": "Strawberry Danish",
+    "kind": "strawberry",
+    "motion": "filling"
+  },
+  {
+    "id": "spinach-croissant",
+    "name": "Spinach Croissant",
+    "kind": "spinach",
+    "motion": "filling"
+  },
+  {
+    "id": "cheese-croissant",
+    "name": "Cheese Croissant",
+    "kind": "cheese",
+    "motion": "fold"
+  },
+  {
+    "id": "ham-and-cheese",
+    "name": "Ham and Cheese",
+    "kind": "ham",
+    "motion": "fold"
+  },
+  {
+    "id": "kouign-amann",
+    "name": "Kouign Amann",
+    "kind": "kouign",
+    "motion": "spiral"
+  },
+  {
+    "id": "pain-au-chocolat",
+    "name": "Pain Au Chocolat",
+    "kind": "chocolate",
+    "motion": "roll"
+  },
+  {
+    "id": "butter-croissant",
+    "name": "Butter Croissant",
+    "kind": "butter",
+    "motion": "fold"
+  },
+  {
+    "id": "spinach-cheese-quiche",
+    "name": "Spinach Cheese Quiche",
+    "kind": "quiche",
+    "motion": "filling"
+  },
+  {
+    "id": "choco-chip-banana-bread",
+    "name": "Choco Chip Banana Bread",
+    "kind": "banana-chip",
+    "motion": "crumb"
+  },
+  {
+    "id": "walnut-banana-bread",
+    "name": "Walnut Banana Bread",
+    "kind": "banana-walnut",
+    "motion": "crumb"
+  }
+]

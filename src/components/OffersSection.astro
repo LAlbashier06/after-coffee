@@ -1,0 +1,114 @@
+---
+import OfferGallery from './OfferGallery.astro';
+import HeaderSocials from './HeaderSocials.astro';
+import photos from '../data/offers.json';
+---
+
+<section id="offers" class="offers-section" aria-labelledby="offers-title">
+  <div class="offers-intro-band">
+    <div class="offers-intro wrap"><span class="section-label">A little more from After</span><h2 id="offers-title">We also offer.</h2></div>
+  </div>
+
+  <div class="boxes-panel">
+    <article class="box-feature wrap" aria-labelledby="boxes-title">
+      <div class="offer-copy"><span class="offer-number" aria-hidden="true">01 /</span><h3 id="boxes-title">Coffee box<br/>and <em>bottles.</em></h3><a class="offer-inquiry" href="#offer-inquiries">Ask us about it <span aria-hidden="true">↗</span></a></div>
+      <div class="box-photos"><OfferGallery id="offer-boxes" label="Coffee box and bottles" photos={photos.boxes}/></div>
+    </article>
+  </div>
+
+  <div class="cart-panel">
+    <article class="cart-feature wrap" aria-labelledby="cart-title">
+      <div class="offer-copy"><span class="offer-number" aria-hidden="true">02 /</span><h3 id="cart-title">After,<br/><em>on the move.</em></h3><p class="offer-subtitle">Coffee cart</p><a class="offer-inquiry" href="#offer-inquiries">Inquire about the cart <span aria-hidden="true">↗</span></a></div>
+      <div class="cart-photos"><OfferGallery id="offer-cart" label="Coffee cart" photos={photos.cart} shape="cart"/></div>
+    </article>
+  </div>
+
+  <article class="event-feature" aria-labelledby="event-title">
+    <div class="wrap">
+      <div class="event-intro"><div><span class="offer-number" aria-hidden="true">03 /</span><h3 id="event-title">Event <em>at After.</em></h3></div><a class="offer-inquiry" href="#offer-inquiries">Plan something with us <span aria-hidden="true">↗</span></a></div>
+      <div class="event-galleries">
+        <section class="event-tables" aria-labelledby="tables-title"><h4 id="tables-title">Around the table.</h4><OfferGallery id="offer-tables" label="Table setups" photos={photos.tables} shape="table"/></section>
+        <section class="event-details" aria-labelledby="details-title"><h4 id="details-title">The little details.</h4><OfferGallery id="offer-details" label="Event details" photos={photos.details} shape="detail"/></section>
+      </div>
+    </div>
+  </article>
+
+  <div id="offer-inquiries" class="offer-contact">
+    <div class="wrap offer-contact-inner">
+      <div class="offer-call"><a class="offer-contact-title" href="tel:+639496238146">Contact us for inquiries <span aria-hidden="true">↗</span></a><a class="offer-phone" href="tel:+639496238146">0949 623 8146</a></div>
+      <div class="offer-socials"><p>Or message us on our socials</p><HeaderSocials/></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offers-section { border-top: 1px solid var(--line); }
+  .offers-intro-band { background: var(--site-band-4); color: var(--paper); --muted: var(--paper); }
+  .offers-intro { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-block: 64px; }
+  .offers-intro h2 { font: 400 clamp(48px, 6vw, 84px)/1 var(--serif); letter-spacing: -.045em; }
+  .offers-intro .section-label { color: var(--muted); }
+  .boxes-panel { background: #6d6358; color: var(--paper); }
+  .cart-panel { background: var(--site-band-6); color: var(--paper); }
+  .boxes-panel .offer-copy em, .cart-panel .offer-copy em { color: #ffdeaa; }
+  .boxes-panel a:hover, .cart-panel a:hover { color: var(--paper); }
+  .boxes-panel a:focus-visible, .cart-panel :global(button:focus-visible), .cart-panel a:focus-visible { outline-color: var(--paper); }
+  .cart-panel .offer-subtitle { color: var(--paper); }
+  .box-feature { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 88px); align-items: center; padding-block: 64px 80px; }
+  .offer-copy { min-width: 0; }
+  .offer-number { display: block; margin-bottom: 28px; font-size: 13px; letter-spacing: .1em; }
+  .offer-copy h3 { font: 400 clamp(42px, 4.5vw, 68px)/1.06 var(--serif); letter-spacing: -.035em; }
+  .offer-copy em { color: var(--accent); }
+  .offer-inquiry { display: inline-flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 44px; margin-top: 26px; border-bottom: 1px solid currentColor; font-size: 14px; }
+  .box-photos { padding: 14px 14px 0; background: #f8e9cc; color: var(--ink); border: 1px solid var(--line); }
+  .cart-feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(40px, 9vw, 130px); align-items: center; padding-block: 64px 80px; }
+  .cart-feature .offer-copy { grid-column: 2; grid-row: 1; }
+  .cart-photos { grid-column: 1; grid-row: 1; padding: 12px; border: 1px solid var(--ui-line); border-radius: 12px; }
+  .offer-subtitle { font-size: 17px; margin-top: 24px; color: var(--muted); }
+  .event-feature { padding: 76px 0 64px; background: var(--site-band-7); color: var(--ink); }
+  .event-intro { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 48px; }
+  .event-intro h3 { font: 400 clamp(48px, 6vw, 84px)/1 var(--serif); letter-spacing: -.04em; }
+  .event-intro .offer-number { color: var(--muted); margin-bottom: 20px; }
+  .event-feature a:hover { color: var(--ui-active); }
+  .event-feature :global(a:focus-visible), .event-feature :global(button:focus-visible) { outline-color: var(--ink); }
+  .event-galleries { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 44px; align-items: start; }
+  .event-galleries section { min-width: 0; }
+  .event-galleries h4 { font: 400 30px/1.15 var(--serif); margin: 0 0 20px; }
+  .event-details { padding-top: 88px; }
+  .offer-contact { background: var(--site-band-8); color: var(--ink); padding-block: 40px; }
+  .offer-contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .offer-call { display: grid; justify-items: start; gap: 12px; }
+  .offer-contact-title { display: inline-flex; align-items: center; min-height: 44px; gap: 24px; border-bottom: 1px solid var(--ui-line); font-size: 15px; }
+  .offer-phone { display: inline-flex; align-items: center; min-height: 44px; font: 400 clamp(26px, 3vw, 40px)/1.2 var(--serif); }
+  .offer-contact a:hover { color: var(--ui-active); }
+  .offer-contact :global(a:focus-visible) { outline-color: var(--ink); }
+  .offer-socials { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-left: 36px; border-left: 1px solid var(--ui-line); }
+  .offer-socials p { max-width: 170px; font-size: 15px; line-height: 1.6; }
+  @media (max-width: 1000px) {
+    .offer-socials { flex-wrap: wrap; padding-left: 24px; }
+    .event-galleries { gap: 24px; }
+    .event-galleries h4 { font-size: 26px; }
+    .event-details { padding-top: 64px; }
+  }
+  @media (max-width: 700px) {
+    .offers-intro { display: grid; gap: 16px; padding-block: 36px; }
+    .box-feature, .cart-feature { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 36px 48px; }
+    .box-feature .offer-copy { order: 0; }
+    .box-photos { transform: none; padding: 8px 8px 0; }
+    .offer-copy h3 { font-size: clamp(40px, 9vw, 58px); }
+    .offer-number { margin-bottom: 16px; }
+    .offer-inquiry { margin-top: 14px; }
+    .cart-feature .offer-copy { grid-column: 1; grid-row: 1; }
+    .cart-photos { grid-row: 2; padding: 8px; border-left-width: 1px; }
+    .offer-subtitle { margin-top: 16px; }
+    .event-feature { padding: 44px 0 32px; }
+    .event-intro { display: grid; gap: 14px; margin-bottom: 32px; }
+    .event-intro .offer-inquiry { justify-self: start; margin: 0; }
+    .event-galleries { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    .event-details { padding-top: 0; border-top: 1px solid #a58b70; padding-block: 30px 0; }
+    .event-galleries h4 { margin-bottom: 16px; }
+    .offer-contact { padding-block: 30px; }
+    .offer-contact-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .offer-socials { justify-content: start; border-left: 0; border-top: 1px solid var(--ui-line); padding: 24px 0 0; gap: 14px; }
+    .offer-socials p { max-width: none; }
+  }
+</style>

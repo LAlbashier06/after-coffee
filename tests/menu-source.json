@@ -1,0 +1,321 @@
+[
+  {
+    "name": "Americano",
+    "category": "Coffee-based",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 80,
+      "icedMid": 70,
+      "icedFull": 80
+    }
+  },
+  {
+    "name": "Cappuccino",
+    "category": "Coffee-based",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 90,
+      "icedMid": 80,
+      "icedFull": 90
+    }
+  },
+  {
+    "name": "Classic Latte",
+    "category": "Coffee-based",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 90,
+      "icedMid": 80,
+      "icedFull": 90
+    }
+  },
+  {
+    "name": "Hazelnut Latte",
+    "category": "Coffee-based",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 110,
+      "icedMid": 100,
+      "icedFull": 110
+    }
+  },
+  {
+    "name": "Vanilla Latte",
+    "category": "Coffee-based",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 110,
+      "icedMid": 100,
+      "icedFull": 110
+    }
+  },
+  {
+    "name": "Caramel Macchiato",
+    "category": "Coffee-based",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 130,
+      "icedMid": 120,
+      "icedFull": 130
+    }
+  },
+  {
+    "name": "White Chocolate Mocha",
+    "category": "Coffee-based",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 120,
+      "icedMid": 110,
+      "icedFull": 120
+    }
+  },
+  {
+    "name": "Dark Mocha",
+    "category": "Coffee-based",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 120,
+      "icedMid": 110,
+      "icedFull": 120
+    }
+  },
+  {
+    "name": "Salted Caramel",
+    "category": "Coffee-based",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 130,
+      "icedMid": 120,
+      "icedFull": 130
+    }
+  },
+  {
+    "name": "Kafe Ichigo",
+    "category": "Coffee-based",
+    "hot": false,
+    "iced": true,
+    "prices": {
+      "hot": null,
+      "icedMid": 140,
+      "icedFull": 150
+    }
+  },
+  {
+    "name": "Pan de Latte",
+    "category": "Coffee-based",
+    "hot": false,
+    "iced": true,
+    "prices": {
+      "hot": null,
+      "icedMid": 130,
+      "icedFull": 140
+    }
+  },
+  {
+    "name": "Coconut Latte",
+    "category": "Coffee-based",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 120,
+      "icedMid": 110,
+      "icedFull": 120
+    }
+  },
+  {
+    "name": "Bis-Coffee",
+    "category": "Coffee-based",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 180,
+      "icedMid": 160,
+      "icedFull": 180
+    }
+  },
+  {
+    "name": "After Con Leche",
+    "category": "Signature",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 120,
+      "icedMid": 110,
+      "icedFull": 120
+    }
+  },
+  {
+    "name": "Sea Salt Latte",
+    "category": "Signature",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 130,
+      "icedMid": 120,
+      "icedFull": 130
+    }
+  },
+  {
+    "name": "Cirro Cloud Americano",
+    "category": "Signature",
+    "hot": false,
+    "iced": true,
+    "prices": {
+      "hot": null,
+      "icedMid": 100,
+      "icedFull": 110
+    }
+  },
+  {
+    "name": "Burnt Creme Latte",
+    "category": "Signature",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 130,
+      "icedMid": 120,
+      "icedFull": 130
+    }
+  },
+  {
+    "name": "Morning Crunch Latte",
+    "category": "Signature",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 150,
+      "icedMid": 140,
+      "icedFull": 150
+    }
+  },
+  {
+    "name": "Pink Latte",
+    "category": "Non-coffee",
+    "hot": false,
+    "iced": true,
+    "prices": {
+      "hot": null,
+      "icedMid": 100,
+      "icedFull": 110
+    }
+  },
+  {
+    "name": "Matcha Latte",
+    "category": "Non-coffee",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 130,
+      "icedMid": 120,
+      "icedFull": 130
+    }
+  },
+  {
+    "name": "Chocolat",
+    "category": "Non-coffee",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 110,
+      "icedMid": 100,
+      "icedFull": 110
+    }
+  },
+  {
+    "name": "Bubblegum Latte",
+    "category": "Non-coffee",
+    "hot": false,
+    "iced": true,
+    "prices": {
+      "hot": null,
+      "icedMid": 100,
+      "icedFull": 110
+    }
+  },
+  {
+    "name": "Midnight Butterfly Pea Tea Ade",
+    "category": "Non-coffee",
+    "hot": false,
+    "iced": true,
+    "prices": {
+      "hot": null,
+      "icedMid": 100,
+      "icedFull": 110
+    }
+  },
+  {
+    "name": "Golden Dust Tea",
+    "category": "Non-coffee",
+    "hot": false,
+    "iced": true,
+    "prices": {
+      "hot": null,
+      "icedMid": 100,
+      "icedFull": 110
+    }
+  },
+  {
+    "name": "Little Mary Burst Tea",
+    "category": "Non-coffee",
+    "hot": false,
+    "iced": true,
+    "prices": {
+      "hot": null,
+      "icedMid": 100,
+      "icedFull": 110
+    }
+  },
+  {
+    "name": "Ichigo Matcha",
+    "category": "Non-coffee",
+    "hot": false,
+    "iced": true,
+    "prices": {
+      "hot": null,
+      "icedMid": 130,
+      "icedFull": 140
+    }
+  },
+  {
+    "name": "Choco-Ichigo",
+    "category": "Non-coffee",
+    "hot": false,
+    "iced": true,
+    "prices": {
+      "hot": null,
+      "icedMid": 120,
+      "icedFull": 130
+    }
+  },
+  {
+    "name": "Purple Purr",
+    "category": "Non-coffee",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 120,
+      "icedMid": 100,
+      "icedFull": 120
+    }
+  },
+  {
+    "name": "Hojicha",
+    "category": "Non-coffee",
+    "hot": true,
+    "iced": true,
+    "prices": {
+      "hot": 130,
+      "icedMid": 120,
+      "icedFull": 130
+    }
+  }
+]

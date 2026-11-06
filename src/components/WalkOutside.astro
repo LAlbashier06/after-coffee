@@ -1,0 +1,53 @@
+---
+import WalkVisitor from './WalkVisitor.astro';
+---
+  <svg viewBox="0 70 500 220" role="img" aria-labelledby="corner-walk-title">
+    <title id="corner-walk-title">The brown After Coffee-inspired shopfront with a glass door, hanging Open sign, globe light and wooden seating</title>
+    <defs>
+      <pattern id="corner-stone" width="32" height="18" patternUnits="userSpaceOnUse"><path d="M0 18h32M16 0v18" stroke="#533c3220" fill="none"/></pattern>
+    </defs>
+    <ellipse cx="268" cy="257" rx="211" ry="14" fill="#783d2b13"/>
+    <path d="M25 247H475" stroke="currentColor" stroke-opacity=".35" stroke-linecap="round"/>
+    <path d="M34 253h432v17H34z" fill="url(#corner-stone)"/>
+    <path d="M52 235c54-20 99 14 151-2s75 5 119-7" stroke="#fff3db" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/>
+    <g class="little-shop">
+      <path d="M297 104h178v143H297z" fill="#8d6447" stroke="#604532" stroke-width="2"/>
+      <path d="M289 104h194" fill="none" stroke="#f5e8d6" stroke-width="9" stroke-linecap="square"/>
+      <path d="M300 110h172" stroke="#c49d75" stroke-width="2"/>
+      <rect x="324" y="121" width="61" height="30" rx="2" fill="#f5e8d6"/>
+      <text x="354.5" y="134" text-anchor="middle" fill="#783d2b" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2">AFTER</text>
+      <text x="354.5" y="144" text-anchor="middle" fill="#783d2b" font-family="Arial,sans-serif" font-size="6" font-weight="700" letter-spacing="2.6">COFFEE</text>
+      <g transform="translate(425 137)" stroke="#f5e8d6" stroke-width="2" stroke-linecap="round"><path d="M0-16v5m0 22v5m-16-16h5m22 0h5M-11-11l3 3m16 16 3 3m-22 0 3-3m16-16 3-3"/><path d="m-6 5 6-9 6 9-6-3z" fill="#f5e8d6" stroke="none"/></g>
+      <path d="M316 160h56v87h-56z" fill="#4b4740"/>
+      <path d="M320 164h48v79h-48z" fill="#765c46"/>
+      <path d="M327 213h32m-27 0v27m22-27v27" stroke="#c9ac80" stroke-width="3"/>
+      <g class="glass-door" data-outside-door>
+      <path d="M320 164h48v79h-48z" fill="#d5d8cd"/>
+      <path d="m322 166 30 0-30 42zm4 76 40-51v21l-24 30z" fill="#fffdf5" opacity=".5"/>
+      <path d="M359 202q-6-2-6 4v14q0 6 6 4m0-22v22" stroke="#62594d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="m337 172-9 13h18z" fill="none" stroke="#746a5a" stroke-width="1"/>
+      <g class="little-open-sign"><circle cx="337" cy="192" r="12" fill="#f8efda" stroke="#a28c6a"/><text x="337" y="195" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" font-weight="600" fill="#4b3828">Open</text></g>
+      </g>
+      <rect x="392" y="164" width="64" height="59" rx="2" fill="#e9d9b8" stroke="#f5e8d6" stroke-width="4"/>
+      <path d="M424 166v54m-29-28h58" stroke="#fff3db" stroke-width="3"/>
+      <path d="M421 163v-5" stroke="#4a2c20" stroke-width="2"/>
+      <circle class="shop-light" cx="421" cy="180" r="8" fill="#fff3db"/>
+      <path d="M397 231h62m-57 5v11m51-11v11" stroke="#d4a05d" stroke-width="6" stroke-linecap="round"/>
+      <path d="M404 222h48m-48 6h48" stroke="#d4a05d" stroke-width="4" stroke-linecap="round"/>
+      <path d="M305 244h65v5h-65z" fill="#d4a05d"/>
+      <g stroke="#69a6b6" stroke-width="3" stroke-linecap="round"><path d="m463 234-3 13m17-13 3 13"/><ellipse cx="470" cy="233" rx="11" ry="3" fill="#69a6b6"/></g>
+    </g>
+    <g fill="none" stroke="#62734f" stroke-width="3" stroke-linecap="round">
+      <path d="M280 232v-40m0 20-12-9m12 1 11-13m-11 2-7-10"/>
+      <path d="m269 202-8-6m29-5 4-8m-21 1-3-7" stroke-width="7"/>
+    </g>
+    <path d="M268 229h24l-4 19h-16z" fill="#f5e8d6" stroke="#a79077"/>
+    <WalkVisitor stage="outside"/>
+    <path class="welcome-mark" d="m375 182 8-6m-7 15 9 1m-10-19 3-8" fill="none" stroke="#fff3db" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+<style>
+  .glass-door{transform-origin:320px 243px;transform-box:view-box;backface-visibility:hidden}
+  .little-open-sign{transform-origin:337px 172px}
+  @media(prefers-reduced-motion:no-preference){:global([data-running=true]) .little-open-sign{animation:sign-sway 3s ease-in-out infinite alternate}:global([data-paused=true]) .little-open-sign{animation-play-state:paused}}
+  @keyframes sign-sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+</style>

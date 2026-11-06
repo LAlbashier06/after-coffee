@@ -1,0 +1,335 @@
+---
+import type { Drink } from '../data/menu';
+import DrinkBadge from './DrinkBadge.astro';
+
+interface Props { drink: Drink; instance?: string }
+const { drink, instance = 'menu' } = Astro.props;
+const uid = `${instance}-${drink.id}`;
+type Appearance = { layers: [number, string][]; foam?: string; depth?: number };
+// Supplied photos and user corrections establish these appearances, not full recipes.
+const photoProfiles: Record<string, Appearance> = {
+  'kafe-ichigo': { layers: [[0, '#b67e55'], [.32, '#ad724b'], [.65, '#9a603d'], [1, '#77452e']], foam: '#f4bfd1', depth: 23 },
+  'morning-crunch-latte': { layers: [[0, '#745036'], [.3, '#68452c'], [.4, '#d4c9a9'], [.48, '#f0edda'], [1, '#e0e1cf']], foam: '#f1e8cd', depth: 18 },
+  'bis-coffee': { layers: [[0, '#c8ac7d'], [.7, '#b79a65'], [1, '#947247']], foam: '#faf5e6', depth: 22 },
+  'cirro-cloud-americano': { layers: [[0, '#a67b48'], [.25, '#8d6037'], [.46, '#50301c'], [.65, '#2d1b16'], [1, '#211714']] },
+  chocolat: { layers: [[0, '#c5aa89'], [.7, '#b19474'], [1, '#967452']], foam: '#f8f3e6', depth: 11 },
+  'purple-purr': { layers: [[0, '#a391b0'], [.48, '#ad9bb8'], [1, '#887391']], foam: '#f1ead4', depth: 24 },
+  'midnight-butterfly-pea-tea-ade': { layers: [[0, '#342049'], [.38, '#3b165e'], [.53, '#571f70'], [.67, '#b05654'], [.78, '#e16623'], [.9, '#d92e10'], [1, '#f24c0e']] },
+  'choco-ichigo': { layers: [[0, '#805739'], [.28, '#886040'], [.33, '#bd7c7d'], [.44, '#d79397'], [1, '#c78389']], foam: '#a98660', depth: 22 },
+  'pink-latte': { layers: [[0, '#f1d5da'], [.68, '#efc8d0'], [1, '#db9eac']], foam: '#efdad9', depth: 10 },
+  'pan-de-latte': { layers: [[0, '#cab08c'], [.7, '#bc9a70'], [.9, '#c5a77d'], [.94, '#e5d4ad'], [1, '#eee0bd']], foam: '#f8efdd', depth: 30 },
+  'sea-salt-latte': { layers: [[0, '#d0ba94'], [.4, '#bda17b'], [1, '#b49367']], foam: '#fff2d5', depth: 26 },
+  'burnt-creme-latte': { layers: [[0, '#cfb38b'], [.55, '#b7976c'], [1, '#a88a61']], foam: '#f2e3c3', depth: 27 },
+  'ichigo-matcha': { layers: [[0, '#73874e'], [.3, '#84975c'], [.47, '#b0be8c'], [.62, '#e1e4c8'], [.78, '#f0ecda'], [1, '#f1ebd9']], foam: '#f1bfd1', depth: 23 },
+  'bubblegum-latte': { layers: [[0, '#ecd0d4'], [.36, '#eedbdc'], [.53, '#dce1df'], [.7, '#bce1e2'], [.88, '#a8d7db'], [.95, '#b5dce0'], [.97, '#a55569'], [1, '#85384d']], foam: '#f5dce1', depth: 18 },
+  'little-mary-burst-tea': { layers: [[0, '#f4b932'], [.4, '#efa526'], [.76, '#e68a1b'], [1, '#ca701c']] },
+  'golden-dust-tea': { layers: [[0, '#efb740'], [.44, '#eaa02c'], [.78, '#dd8c23'], [.88, '#e9b77c'], [1, '#e8ceaa']] },
+  'after-con-leche': { layers: [[0, '#e7d4af'], [.58, '#e6d0a6'], [.72, '#d9b988'], [.87, '#b98342'], [1, '#94612e']] },
+};
+// Unphotographed drinks use original color studies and abstract marbling.
+const illustratedProfiles: Record<string, Appearance> = {
+  americano: { layers: [[0, '#9a683e'], [.35, '#724727'], [1, '#38271f']] },
+  cappuccino: { layers: [[0, '#c5a57b'], [.5, '#b48e63'], [1, '#9c7953']], foam: '#f4e8ce', depth: 26 },
+  'classic-latte': { layers: [[0, '#8d5e3e'], [.2, '#a47750'], [.38, '#d7c29c'], [1, '#e9dec5']] },
+  'hazelnut-latte': { layers: [[0, '#b38955'], [.45, '#c3a16c'], [1, '#8a603e']] },
+  'vanilla-latte': { layers: [[0, '#ead7b5'], [.6, '#d3b68b'], [1, '#b08c64']] },
+  'caramel-macchiato': { layers: [[0, '#805332'], [.22, '#bc9460'], [.4, '#e8dbbb'], [.8, '#dfc8a0'], [1, '#a5703b']] },
+  'white-chocolate-mocha': { layers: [[0, '#dcc8a5'], [.45, '#d5bea0'], [1, '#c1a084']] },
+  'dark-mocha': { layers: [[0, '#89624e'], [.5, '#77513f'], [1, '#453028']] },
+  'salted-caramel': { layers: [[0, '#c5a16f'], [.55, '#bb8c53'], [1, '#855936']] },
+  'coconut-latte': { layers: [[0, '#9f7d57'], [.27, '#c5b18d'], [.42, '#eee6d2'], [1, '#ded7bf']] },
+  'matcha-latte': { layers: [[0, '#72834c'], [.3, '#8fa16b'], [.52, '#b9c4a0'], [.7, '#e6e7cb'], [1, '#f0ecd5']] },
+  hojicha: { layers: [[0, '#a7825d'], [.25, '#ba9b7b'], [.55, '#dac7ab'], [1, '#d0b393']] },
+};
+const reference = photoProfiles[drink.id] || illustratedProfiles[drink.id];
+const foamWall = `M55 66Q110 46 165 66L161 ${66 + (reference.depth || 0)}C145 ${77 + (reference.depth || 0)} 133 ${66 + (reference.depth || 0)} 113 ${72 + (reference.depth || 0)}S78 ${72 + (reference.depth || 0)} 59 ${66 + (reference.depth || 0)}Z`;
+const ichigo = drink.id === 'kafe-ichigo';
+const chocoIchigo = drink.id === 'choco-ichigo';
+const matchaIchigo = drink.id === 'ichigo-matcha';
+const seaSalt = drink.id === 'sea-salt-latte';
+const cirro = drink.id === 'cirro-cloud-americano';
+const darkMocha = drink.id === 'dark-mocha';
+const coconut = drink.id === 'coconut-latte';
+const whipped = drink.id === 'chocolat' || darkMocha;
+const biscuit = drink.id === 'bis-coffee';
+const purple = drink.id === 'purple-purr';
+const clearIced = ['americano', 'cirro-cloud-americano', 'midnight-butterfly-pea-tea-ade', 'golden-dust-tea', 'little-mary-burst-tea', 'sea-salt-latte', 'after-con-leche', 'bubblegum-latte'].includes(drink.id);
+const palettes: Record<string, [string, string]> = {
+  americano: ['#694732', '#39291f'], cappuccino: ['#d3ae83', '#97704e'],
+  'classic-latte': ['#d3b38e', '#b08b65'], 'hazelnut-latte': ['#c49d73', '#9d7651'],
+  'vanilla-latte': ['#ead5b5', '#bd9a73'], 'caramel-macchiato': ['#dfc7a2', '#a2784a'],
+  'white-chocolate-mocha': ['#e6d4b9', '#bfa17c'], 'dark-mocha': ['#98705a', '#614438'],
+  'salted-caramel': ['#d7b387', '#aa7a4c'], 'kafe-ichigo': ['#d9b9ab', '#aa7e73'],
+  'pan-de-latte': ['#dec7a5', '#b18a5f'], 'coconut-latte': ['#e5dcc9', '#c1ab89'],
+  'bis-coffee': ['#cfac82', '#a37b51'], 'after-con-leche': ['#e4d1b2', '#ac8155'],
+  'sea-salt-latte': ['#d9c4a4', '#ad8a63'], 'cirro-cloud-americano': ['#936b4b', '#4b3428'],
+  'burnt-creme-latte': ['#ceb28d', '#aa885e'], 'morning-crunch-latte': ['#d5ba92', '#ae8b5f'],
+  'pink-latte': ['#e4c6c1', '#ca9a96'], 'matcha-latte': ['#c0c69a', '#929e6e'],
+  chocolat: ['#ac8972', '#785643'], 'bubblegum-latte': ['#eedbdc', '#70aeb6'],
+  'midnight-butterfly-pea-tea-ade': ['#a8a8c6', '#6b729d'],
+  'golden-dust-tea': ['#efb740', '#a97425'], 'little-mary-burst-tea': ['#f4b932', '#b56b20'],
+  'ichigo-matcha': ['#c1c29a', '#be9691'], 'choco-ichigo': ['#c9a59d', '#8f6758'],
+  'purple-purr': ['#cabed2', '#a38bb1'], hojicha: ['#c8ae92', '#9e8061'],
+};
+const [light, dark] = palettes[drink.id];
+const cereal = drink.id === 'morning-crunch-latte';
+const burnt = drink.id === 'burnt-creme-latte';
+const caramel = drink.id === 'caramel-macchiato' || drink.id === 'salted-caramel';
+const hotSurface = drink.id === 'americano' ? dark : reference?.foam || light;
+const hotInk = reference.foam ? dark : '#fff5df';
+// Thin, tapering washes keep the artwork readable without implying a new ingredient.
+const washes: Record<string, [string, string]> = {
+  'classic-latte': ['M57 93C87 102 120 123 162 112L158 139C114 142 85 121 59 112Z', '#f3e0b4'],
+  'hazelnut-latte': ['M59 106C89 142 123 164 153 163C124 175 87 152 63 126Z', '#e6c995'],
+  'vanilla-latte': ['M60 105C79 130 85 172 101 204C75 184 69 155 62 140Z', '#fff0d5'],
+  'white-chocolate-mocha': ['M61 119C96 132 125 128 158 111L154 125C127 142 90 149 64 134Z', '#fff1d7'],
+  'dark-mocha': ['M57 79Q108 103 164 82L162 95Q109 111 59 91ZM145 97Q148 129 131 155Q137 126 137 101Z', '#442c25'],
+  'coconut-latte': ['M62 114Q110 148 157 120Q138 151 105 149Q83 148 65 136Z', '#fff4dc'],
+  'matcha-latte': ['M65 141Q95 163 155 144L152 160Q106 178 67 157Z', '#e9efc8'],
+  'ichigo-matcha': ['M64 139Q103 162 156 143L153 156Q111 174 66 154Z', '#f3ecd9'],
+  'bubblegum-latte': ['M65 137Q107 153 155 138L152 155Q108 167 67 151Z', '#edf4ec'],
+  'chocolat': ['M55 81Q107 105 163 82L161 98Q111 118 58 97ZM150 101Q148 143 134 165Q140 136 141 105Z', '#543226'],
+  'purple-purr': ['M57 85Q108 109 163 87L161 105Q108 128 59 103ZM66 131Q94 151 151 129Q119 163 68 147Z', '#543762'],
+  hojicha: ['M60 108Q112 129 160 108L157 127Q112 146 62 125Z', '#ead2a7'],
+};
+const wash = washes[drink.id];
+const hotPatterns: Record<string, string> = {
+  'hazelnut-latte': 'M110 74c-30-1-29-21-10-17 12 2 13 13 10 17m0 0c30-1 29-21 10-17-12 2-13 13-10 17m0-1c-15-13-1-23 4-13 3 6-4 13-4 13',
+  'vanilla-latte': 'M110 66c-26-18-29 6 0 0-19 21 19 21 0 0 29 6 26-18 0 0 14-24-14-24 0 0m0-2v4',
+  'white-chocolate-mocha': 'M76 60c19 7 48-7 69 1m-69 7c23 7 49-6 69 0m-56 7c15 3 30-2 43-1',
+  'after-con-leche': 'M110 77c-49-18-12-31 0-15 12-16 49-3 0 15Z',
+  hojicha: 'M91 76l36-21m-27 16c-21-1-21-13-8-9l8 9m10-6c-11-14 3-17 4-8l-4 8m4 0c22 3 29-7 16-7l-16 7',
+};
+const motif = {
+  americano: 'M100 114c-15 7-19 20-8 27 14 8 31-8 24-19-4-6-10-8-16-8m-6 24 16-20',
+  cappuccino: 'M88 131c-12-12 2-24 12-16 0-16 20-16 21-2 12-5 21 9 9 17-12 8-30 9-42 1',
+  'classic-latte': 'M88 122c12-12 32-10 43 1m-37 9c10-8 22-7 31 0m-23 10h16',
+  'hazelnut-latte': 'M110 111c-20 7-24 28 0 36 24-8 20-29 0-36m-15 9h30m-15-9v36',
+  'vanilla-latte': 'M110 124c-17-22-28 3-9 8-20 8-2 28 9 9 9 21 29 0 10-9 20-4 7-30-10-8m0 5v7',
+  'caramel-macchiato': 'M90 114c26 16 42-7 37 5-5 13-38 8-31 17 7 9 30 0 28 9',
+  'white-chocolate-mocha': 'M96 114h28v30H96zm0 15h28m-14-15v30',
+  'dark-mocha': 'M119 112c-28-6-40 27-15 33 14 4 23-8 22-15-18 7-29-8-7-18',
+  'salted-caramel': 'M89 128c15-13 30 14 42 0m-32-16v8m-4-4h8m16 20v8m-4-4h8',
+  'kafe-ichigo': 'M96 122c-3 6 2 19 14 25 12-6 17-19 14-25-7-7-20-7-28 0m6-7 8 5 8-5m-8 5v-10m-9 19 1 1m16 0-1 1m-8 5v1',
+  'pan-de-latte': 'M92 124c-6-16 42-16 36 0v22H92zm8-7 5 9m9-10 5 9',
+  'coconut-latte': 'M91 133c-4-23 35-23 38 0-8 19-28 19-38 0m0 0c13 8 26 8 38 0m-31-13 4 3m15-2 3-3',
+  'bis-coffee': 'M126 125c-7 2-13-4-10-11-20-5-35 16-21 30 15 14 37 0 31-19m-24 0h1m-3 10h1m14 3h1',
+  'after-con-leche': 'M110 111c-3 10-17 20-17 28 0 19 34 19 34 0 0-8-14-18-17-28m-10 28c0 7 5 10 10 10',
+  'sea-salt-latte': 'M87 124c9-17 18 15 27 0s18 15 22 0m-45 15c8-10 14 9 22 0s16 9 20 0',
+  'cirro-cloud-americano': 'M94 138c-17 0-16-20-2-20 3-18 29-18 33 0 18 1 16 20 0 20zm8 8-4 5m17-5-4 5',
+  'burnt-creme-latte': 'M111 112c6 13-12 18-8 27 3 6 12 8 16 2 8-13-11-17-8-29m-18 33h35',
+  'morning-crunch-latte': 'M93 135a17 17 0 0 1 34 0m-41 1h48m-24-28v7m-26 6 7 4m45-4-7 4m-20 18h19',
+  'pink-latte': 'M110 135c-26-9-18-26-6-14-5-22 19-22 13 0 15-14 24 8-7 14m0-1v14',
+  'matcha-latte': 'M91 142c0-25 14-33 36-31 0 24-14 33-36 31m1-1 24-19',
+  chocolat: 'M94 114h33v34H94zm11 0v34m11-34v34m-22-23h33m-33 11h33',
+  'bubblegum-latte': 'M107 126a11 11 0 1 1-22 0 11 11 0 0 1 22 0m25-7a8 8 0 1 1-16 0 8 8 0 0 1 16 0m-7 23a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+  'midnight-butterfly-pea-tea-ade': 'M110 125c-25-31-37 2-8 8-22 3-17 24 8 9 23 15 29-6 8-9 29-6 17-39-8-8m0-5v27m0-28-5-7m5 7 5-7',
+  'golden-dust-tea': 'M110 114v31m-15-15h30m-25-11 21 21m0-21-21 21m-13-25h1m45 28h1',
+  'little-mary-burst-tea': 'M110 110l4 15 14-7-8 13 14 5-16 3 5 14-13-9-11 9 3-15-15-2 14-7-6-12 12 7z',
+  'ichigo-matcha': 'M96 129c-1 9 7 16 14 19 10-5 16-15 13-21-7-6-19-7-27 2m14-8c0-16 12-20 20-19-1 14-9 19-20 19m0 0 11-12',
+  'choco-ichigo': 'M96 127c-3 10 4 18 14 24 12-7 18-17 13-25-6-6-20-6-27 1m2-12h24v10m-12-10v10m-10 13 2 2m14-2-2 2',
+  'purple-purr': 'M91 129l2-17 13 8h8l13-8 2 17c8 23-46 23-38 0m9 1h2m15 0h2m-12 6 3 3 3-3m-25-3 10 3m24-3-10 3',
+  hojicha: 'M110 149v-33m0 15c-18 1-23-11-22-17 16 0 23 7 22 17m0 8c17 0 23-11 22-17-16 0-23 7-22 17',
+}[drink.id];
+---
+
+<svg class="drink-art" data-drink={drink.id} data-temperature="iced" viewBox="0 0 220 250" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    {caramel && <linearGradient id={`${uid}-caramel-syrup`} x1="66" y1="80" x2="144" y2="182" gradientUnits="userSpaceOnUse"><stop stop-color="#e5a044"/><stop offset=".4" stop-color="#bf671f"/><stop offset="1" stop-color="#85421d"/></linearGradient>}
+    <linearGradient id={`${uid}-liquid`} x1="110" y1="75" x2="110" y2="208" gradientUnits="userSpaceOnUse">
+      {reference.layers.map(([offset, color]) => <stop offset={offset} stop-color={color}/>)}
+    </linearGradient>
+    <linearGradient id={`${uid}-glass`} x1="55" x2="165">
+      <stop stop-color="#fff" stop-opacity=".65"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".72" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/>
+    </linearGradient>
+    <clipPath id={`${uid}-inside`}><path d="M58 70Q110 48 162 70L148 206Q110 226 72 206Z"/></clipPath>
+    {reference.foam && <>
+      <linearGradient id={`${uid}-foam-volume`} x1="110" y1="66" x2="110" y2={66 + reference.depth!} gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".32"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#8b7156" stop-opacity=".3"/></linearGradient>
+      <linearGradient id={`${uid}-foam-dome`} x1="110" y1="49" x2="110" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".68"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#9b8263" stop-opacity=".2"/></linearGradient>
+      <g id={`${uid}-foam-cap`} data-art-part={seaSalt ? 'salt-cream' : 'foam'}>
+        {seaSalt ? <>
+          <ellipse cx="110" cy="65" rx="53" ry="15" fill="#dfca9e"/>
+          <path d="M58 64C66 48 93 47 119 49C143 49 158 55 163 65C153 77 124 80 101 78C80 77 65 73 58 64Z" fill={`url(#${uid}-foam-dome)`} stroke="#f9edce" stroke-width="2"/>
+          <path d="M65 62C87 52 132 52 152 61C164 69 137 75 113 74C94 74 81 70 86 65C92 60 117 59 130 63" stroke="#fff9e9" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M61 69Q102 87 153 70" stroke="#b69970" stroke-width="1.3" opacity=".55"/>
+        </> : <>
+        <ellipse cx="110" cy="64" rx="53" ry="15" fill={reference.foam}/>
+        <ellipse cx="110" cy="64" rx="53" ry="15" fill={`url(#${uid}-foam-dome)`}/>
+        <path d="M64 69c12 11 73 12 92-1" stroke="#fffdf1" stroke-opacity=".65" stroke-width="1.5" stroke-linecap="round"/>
+        <g stroke="#9d876d" stroke-opacity=".33" fill="none" stroke-width=".55">{Array.from({ length: 34 }, (_, i) => {
+          const angle = i * 2.4; const radius = Math.sqrt((i + .5) / 34);
+          return <ellipse cx={110 + Math.cos(angle) * radius * 47} cy={63 + Math.sin(angle) * radius * 11} rx={i % 4 ? 1 : 2.1} ry={i % 4 ? .65 : 1.2}/>;
+        })}</g>
+        <path d="m80 58 4-1m9 12 3 0m38-14 3 1m-16 15 3-1" stroke="#fff" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round"/>
+        </>}
+      </g>
+    </>}
+    <filter id={`${uid}-emblem`} color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -3 -3 -3 6.54 0"/></filter>
+    {drink.hot && <>
+      <linearGradient id={`${uid}-ceramic`} x1="45" y1="140" x2="163" y2="160" gradientUnits="userSpaceOnUse"><stop stop-color="#e2dfd3"/><stop offset=".3" stop-color="#fffdf4"/><stop offset=".7" stop-color="#f4f1e6"/><stop offset="1" stop-color="#d4d1c7"/></linearGradient>
+      <linearGradient id={`${uid}-paper`} x1="55" y1="110" x2="165" y2="130" gradientUnits="userSpaceOnUse"><stop stop-color="#e7e3d7"/><stop offset=".35" stop-color="#fffdf5"/><stop offset=".8" stop-color="#f4f0e5"/><stop offset="1" stop-color="#ded8ca"/></linearGradient>
+      <filter id={`${uid}-brown-emblem`} color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .58  0 0 0 0 .45  0 0 0 0 .31  -3 -3 -3 6.54 0"/></filter>
+    </>}
+    {reference && <g id={`${uid}-reference`} clip-path={`url(#${uid}-inside)`}>
+      <path data-art-part="liquid" d="M54 67Q110 45 166 67L151 211Q110 230 69 211Z" fill={`url(#${uid}-liquid)`}/>
+      <ellipse data-art-part="surface" cx="110" cy="70" rx="54" ry="13" fill={reference.layers[0][1]}/>
+      {clearIced && <g data-art-part="ice" fill="#fff" fill-opacity=".17" stroke="#fff" stroke-opacity=".3" stroke-width=".8">
+        <path d="M71 84l18-8 16 11-10 18-22-7Z M111 78l23-1 10 18-23 8-13-12Z M87 111l21-11 13 19-14 19-22-10Z M122 130l23-9 7 23-20 10-12-13Z"/>
+      </g>}
+      {wash && <path data-art-part="marbling" d={wash[0]} fill={wash[1]} opacity=".62"/>}
+      {caramel && <g data-art-part="caramel-syrup">
+        <path d={drink.id === 'caramel-macchiato'
+          ? 'M58 82Q110 104 163 82L161 94Q154 98 150 97L144 151Q143 162 139 158L139 102L128 106L124 135Q123 142 120 138L120 108L81 106L82 155Q82 167 77 163L71 103L60 97Z M75 198Q111 212 149 197L148 209Q111 224 73 208Z'
+          : 'M58 80Q111 98 164 80L161 92L151 95L147 139Q144 153 140 146L141 99L121 103L117 169Q115 180 111 172L112 104L90 102L92 137Q91 149 86 140L80 99L60 94Z M69 175Q103 196 152 177L149 196Q104 212 71 191Z'} fill={`url(#${uid}-caramel-syrup)`}/>
+        <path d={drink.id === 'caramel-macchiato' ? 'M148 104l-5 43M76 113l3 38M80 202Q112 214 143 202' : 'M145 106l-3 30M116 112l-2 52M79 184Q109 197 142 186'} stroke="#f6c776" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+      </g>}
+      {drink.id === 'pink-latte' && <g data-art-part="strawberry-puree">
+        <path d="M68 181Q84 174 101 181T153 177L150 215H70Z" fill="#a44159"/>
+        <path d="M68 182Q84 175 101 182T153 178" stroke="#ed9aa9" stroke-width="2.5" opacity=".8"/>
+        <path d="M69 198Q105 211 151 194L150 215H70Z" fill="#792941" opacity=".65"/>
+        {Array.from({ length: 18 }, (_, i) => <circle cx={76 + i * 13 % 68} cy={186 + i * 9 % 21} r={i % 3 ? .8 : 1.35} fill={i % 2 ? '#de8295' : '#733047'}/>)}
+      </g>}
+      {drink.id === 'little-mary-burst-tea' && <g data-art-part="seeds" data-art-detail="passion-fruit-seeds">
+        <path d="M73 193q37-9 74 0l-1 17q-36 13-72 0Z" fill="#e9b044" fill-opacity=".3"/>
+        {Array.from({ length: 18 }, (_, i) => {
+          const x = 79 + ((i * 23) % 61); const y = 190 + ((i * 7) % 19);
+          return <g transform={`rotate(${i * 43} ${x} ${y})`}><ellipse cx={x} cy={y} rx="2.4" ry="1.45" fill="#493b28" stroke="#f5c468" stroke-width=".65"/><path d={`m${x - .7} ${y - .4} 1.2 0`} stroke="#c7ae75" stroke-width=".5" stroke-linecap="round"/></g>;
+        })}
+      </g>}
+      {drink.id === 'golden-dust-tea' && <>
+        <g data-art-part="nata-de-coco" data-art-detail="nata-de-coco" stroke="#f8f0d8" stroke-opacity=".8" stroke-width=".7">{Array.from({ length: 8 }, (_, i) => {
+          const x = 78 + ((i * 19) % 54); const y = 182 + ((i * 11) % 22);
+          return <path d={`M${x} ${y}l9-2 3 8-9 3-4-3Z`} fill={i % 2 ? '#f1e0be' : '#f9ecd2'} fill-opacity=".83" transform={`rotate(${i * 17 - 35} ${x + 4} ${y + 3})`}/>;
+        })}</g>
+        <g data-art-part="glitter" data-art-detail="gold-glitter" fill="#fff0a6">{Array.from({ length: 52 }, (_, i) => <circle cx={76 + ((i * 29) % 68)} cy={174 + ((i * 17) % 37)} r={i % 5 ? .65 : 1.1} opacity={i % 3 ? .85 : .5}/>)}</g>
+        <path d="M90 180v5m-2.5-2.5h5m30 10v6m-3-3h6m-18 11v4m-2-2h4" stroke="#fff3bd" stroke-width=".8" stroke-linecap="round"/>
+      </>}
+      {cirro && <path data-art-part="sweet-foam-edge" d="M57 65Q110 45 163 65L161 78Q150 88 137 81Q124 93 111 82Q97 91 84 81Q70 86 59 78Z" fill="#eadfcb"/>}
+      {reference.foam && <g data-art-part={seaSalt ? 'salt-cream-layer' : 'foam-layer'}>
+        <path d={foamWall} fill={reference.foam}/>
+        <path d={foamWall} fill={`url(#${uid}-foam-volume)`}/>
+        <path d={`M66 ${69 + reference.depth!}q10 7 22 5m28-2 13 1`} stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+      </g>}
+      {(ichigo || cereal) && <path d="M68 100L78 201M83 103L89 211M99 105L102 214M124 104L121 214M140 99L133 210M152 97L143 203" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>}
+    </g>}
+    <g id={`${uid}-topping`} data-art-part={caramel || cirro || coconut || purple || whipped || ichigo || chocoIchigo || matchaIchigo ? undefined : "topping"}>
+      {caramel && <g data-art-part="caramel-drizzle" stroke-linecap="round">
+        <path d={drink.id === 'caramel-macchiato' ? 'M76 61 126 74M85 55 143 69M105 53 152 63M78 69 116 53M96 75 140 56' : 'M73 60Q105 51 145 61M72 66Q108 57 148 66M86 73Q113 67 136 72'} stroke="#9e521d" stroke-width="4"/>
+        <path d={drink.id === 'caramel-macchiato' ? 'M79 60 125 72M89 54 142 67M82 68 114 54' : 'M77 59Q109 53 142 60M77 65Q110 59 144 65M90 72Q112 68 132 71'} stroke="#e9ac55" stroke-width="1.3"/>
+        {drink.id === 'salted-caramel' && <path d="m91 55 1-1m18 0 1 0m18 3 1 1m-29 12 1 0" stroke="#fff4d5" stroke-width="2"/>}
+      </g>}
+      {drink.id === 'pan-de-latte' && <g>
+        <ellipse cx="110" cy="64" rx="50" ry="13" fill="#e3ce9c" fill-opacity=".55"/>
+        {Array.from({ length: 95 }, (_, i) => {
+          const angle = i * 2.4; const radius = Math.sqrt((i + .5) / 95);
+          return <ellipse cx={110 + Math.cos(angle) * radius * 48} cy={63 + Math.sin(angle) * radius * 11} rx={i % 3 ? .7 : 1.2} ry={i % 3 ? .45 : .8} fill={['#ceb27b', '#bda06a', '#f6e8c7'][i % 3]}/>;
+        })}
+      </g>}
+      {burnt && <g fill="#97603a" opacity=".8">{Array.from({ length: 42 }, (_, i) => <circle cx={67 + ((i * 37) % 87)} cy={56 + ((i * 11) % 17)} r={i % 3 ? .8 : 1.6}/>)}</g>}
+      {cirro && <g data-art-part="sweet-foam">
+        <path d="M61 65C61 57 72 53 80 55C83 47 95 44 104 50C112 40 128 45 133 52C144 47 159 54 159 63C166 68 153 76 137 74Q111 82 84 75C70 76 57 71 61 65Z" fill="#f8f3e6" stroke="#d4c6ad" stroke-width="1.2"/>
+        <path d="M68 64Q80 57 92 63M99 59Q112 49 127 57M133 64Q145 57 154 63" stroke="#fffdf7" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M69 70Q90 76 111 73Q137 77 153 69" stroke="#ddcfb7" stroke-width="1.4" stroke-linecap="round"/>
+      </g>}
+      {coconut && <g data-art-part="roasted-coconut" stroke="#985b33" stroke-width=".9" stroke-linejoin="round">
+        <path d="M73 64Q81 53 95 52Q89 61 82 67Z M94 67Q102 55 115 54L109 63Z M117 62Q124 50 141 52Q134 60 125 64Z M129 72Q138 61 150 62L143 70Z" fill="#d69959"/>
+        <path d="M76 63Q85 55 91 54L84 61Z M96 72Q105 64 117 64L112 71Z M118 61Q130 53 136 54L129 59Z M118 73L128 68L133 69L128 74Z" fill="#f8dfaa"/>
+      </g>}
+      {purple && <g data-art-part="ube-topping" stroke="#563363" stroke-width=".85" stroke-linejoin="round">
+        <path d="M82 63L88 55L100 58L95 67Z M98 57L106 49L119 53L114 62Z M109 69L116 59L128 63L126 72Z M127 60L134 54L145 58L140 66Z M91 70L98 64L107 67L104 73Z" fill="#9460a5"/>
+        <path d="M87 58L94 59M105 52L114 54M117 63L123 65M133 57L140 59" stroke="#d3a2d8" stroke-width="1.4" stroke-linecap="round"/>
+      </g>}
+      {(ichigo || chocoIchigo || matchaIchigo) && <g data-art-part="pink-topping" fill="#e56a99" stroke="#f18eb1" stroke-width=".6">{Array.from({ length: 31 }, (_, i) => {
+        const x = 91 + ((i * 13) % 36); const y = 57 + ((i * 7) % 14);
+        return <path d={`M${x} ${y}l5-2-2 4-4 1Z`} transform={`rotate(${i * 29} ${x} ${y})`}/>;
+      })}</g>}
+      {biscuit && <g stroke="#866031" stroke-width=".6">{Array.from({ length: 43 }, (_, i) => {
+        const x = 78 + ((i * 19) % 62); const y = 52 + ((i * 11) % 22); const size = i % 3 + 2;
+        return <path d={`M${x} ${y}l${size}-2 ${size + 1} 2-1 ${size + 2}-${size + 2} 1-2-3Z`} fill={['#99622d', '#bd8b48', '#a57536'][i % 3]} transform={`rotate(${i * 37} ${x} ${y})`}/>;
+      })}</g>}
+      {cereal && <g stroke="#b58a31" stroke-width=".7">{Array.from({length: 29}, (_, i) => {
+        const x = 69 + ((i * 23) % 76); const y = 40 + ((i * 13) % 29);
+        return <path d={`M${x} ${y}q8-7 13 1l-3 8q-9 5-14-3Z`} fill={['#e5bd50', '#f1d16d', '#d5a744'][i % 3]} transform={`rotate(${(i * 31) % 80 - 40} ${x + 5} ${y + 4})`}/>;
+      })}</g>}
+      {whipped && <g data-art-part="whip-cream">
+        <path d="M64 69C64 60 74 56 86 56C81 50 89 44 103 44C100 39 110 34 118 32C115 40 124 39 130 44C141 43 146 49 141 54C153 55 158 60 154 66C161 71 152 77 142 78H83C72 78 64 74 64 69Z" fill="#fff6e1" stroke="#d9c6ab" stroke-width="1.2"/>
+        <path d="M75 65Q93 71 119 60Q134 54 148 61M89 53Q107 57 130 47M98 72Q121 73 144 68" stroke="#e5cdb1" stroke-width="2.4" stroke-linecap="round"/>
+        <path d={darkMocha ? 'M82 58Q103 56 126 45M74 66Q101 65 141 52M92 73Q122 71 151 62' : 'M76 65Q96 69 124 57Q141 50 148 60M94 50Q111 52 126 43M116 73Q136 72 149 66'} stroke="#572d23" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M85 58Q105 55 119 49M97 71Q121 69 138 64" stroke="#a06347" stroke-width=".75" stroke-linecap="round"/>
+      </g>}
+
+    </g>
+    {drink.hot && <g id={`${uid}-hot-surface`}>
+      <ellipse data-art-part="surface" cx="110" cy="66" rx="52" ry="17" fill={hotSurface}/>
+      <ellipse cx="110" cy="66" rx="49" ry="15" stroke={dark} stroke-opacity=".2" stroke-width="1.3"/>
+      {reference.foam && <use href={`#${uid}-foam-cap`} transform="translate(0 2)"/>}
+      {drink.id === 'americano' && <g stroke="#ae7741" stroke-opacity=".65" stroke-linecap="round"><path d="M69 65c4-12 48-17 75-5m-66 18c24 6 52 3 65-6"/><path d="m142 66 3 1m-59-10 3-1" stroke-width="2"/></g>}
+      {drink.id === 'cappuccino' && <g fill="#f8edd5">{Array.from({ length: 25 }, (_, i) => <ellipse cx={76 + ((i * 17) % 66)} cy={56 + ((i * 7) % 19)} rx={i % 3 ? 2.5 : 5} ry={i % 3 ? 1.2 : 2.3}/>)}</g>}
+      {drink.id === 'classic-latte' && <g data-art-part="milk-art" fill="#fcf4dd" transform="translate(7 -41) rotate(-16 103 107)">
+        <path d="M103 120c-24-3-35-10-29-14 6-5 24 8 29 14m0-5c-24-7-29-16-22-17 7-2 18 10 22 17m0-6c-16-9-19-18-11-16 6 1 9 9 11 16m1 11c22-5 32-13 25-16-7-4-21 10-25 16m0-7c19-10 22-19 14-17-7 1-12 11-14 17m-1 7-2-25"/>
+      </g>}
+      {caramel && <g data-art-part="caramel" stroke="#92501e" stroke-width="3.8" stroke-linecap="round"><path d={drink.id === 'caramel-macchiato' ? 'M76 61 129 77M85 54 146 69M81 72 124 53M104 78 145 59' : 'M78 61Q107 50 142 61M75 67Q110 57 145 65M87 73Q110 67 135 71'}/>{drink.id === 'salted-caramel' && <path d="m96 56 1 0m16 1 1 0m12 4 1 0" stroke="#fff5dc" stroke-width="2"/>}</g>}
+      {hotPatterns[drink.id] && <path data-art-part="milk-art" d={hotPatterns[drink.id]} stroke={hotInk} stroke-linecap="round" stroke-linejoin="round" stroke-width={drink.id === 'sea-salt-latte' ? 4 : 2.5} fill={drink.id === 'after-con-leche' ? '#fff5df' : 'none'} opacity=".75"/>}
+      {drink.id === 'matcha-latte' && <g stroke="#f5efdb" stroke-width="2" stroke-linecap="round"><path d="M82 68c14 9 47 6 51-3s-34-11-39-3 17 9 22 4"/><path d="m94 55 4 1m29 2 4 2" stroke="#768852"/></g>}
+      {burnt && <g fill="#97603a">{Array.from({length: 42}, (_, i) => <ellipse cx={70 + ((i * 37) % 79)} cy={56 + ((i * 11) % 19)} rx={i % 3 ? .8 : 1.6} ry={i % 3 ? .6 : 1}/>)}</g>}
+      {(biscuit || cereal || whipped || coconut || purple) && <use href={`#${uid}-topping`} transform="translate(11 6) scale(.9)"/>}
+    </g>}
+  </defs>
+  <ellipse cx="112" cy="223" rx="61" ry="8" fill="#594333" opacity=".07"/>
+  <g class="iced-only">
+  <g class="glass-only">
+    <ellipse cx="110" cy="214" rx="47" ry="10" fill="#946b4a" opacity=".22"/>
+    <path d="M53 66Q110 42 167 66L152 210Q110 235 68 210Z" fill={`url(#${uid}-glass)`} stroke="#8b8174" stroke-opacity=".5" stroke-width="1.3"/>
+    <use href={`#${uid}-reference`}/>
+    <path d="M53 66Q110 91 167 66M68 210Q110 230 152 210" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+    <ellipse cx="110" cy="66" rx="57" ry="16" stroke="#8b8174" stroke-opacity=".55" stroke-width="1.4"/>
+    <path d="M59 79l13 116M159 81l-12 114" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>
+    {reference.foam && <use href={`#${uid}-foam-cap`}/>}
+    <use href={`#${uid}-topping`}/>
+  </g>
+  <g class="takeaway-only">
+    <path d="M52 65Q110 43 168 65L149 209Q110 228 71 209Z" fill={`url(#${uid}-glass)`} stroke="#8b8174" stroke-opacity=".4"/>
+    <use href={`#${uid}-reference`}/>
+    <path d="M54 75L73 209Q110 230 147 209L166 75M60 77L78 201M160 77l-17 124" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+    <ellipse cx="110" cy="65" rx="60" ry="17" fill="#fff" fill-opacity=".14" stroke="#b6aea1" stroke-width="2"/>
+    <ellipse cx="110" cy="62" rx="55" ry="12" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+    {reference.foam && <use href={`#${uid}-foam-cap`}/>}
+    <use href={`#${uid}-topping`}/>
+    {whipped && <path d="M51 64C52 16 168 16 169 64" stroke="#fff" stroke-opacity=".65" stroke-width="1.5"/>}
+    <image href="/images/after-coffee-emblem.jpg" x="90" y="117" width="40" height="40" filter={`url(#${uid}-emblem)`}/>
+    <text x="110" y="168" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="7" font-weight="600" letter-spacing="2">AFTER</text>
+    <text x="110" y="178" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="6" letter-spacing="1.8">COFFEE</text>
+  </g>
+  <DrinkBadge path={motif} tone={dark} />
+  </g>
+  {drink.hot && <g class="hot-only">
+    <g class="glass-only">
+      <ellipse cx="106" cy="214" rx="77" ry="12" fill="#e9e1cf" stroke="#cfc5b0" stroke-width="1"/>
+      <ellipse cx="106" cy="212" rx="57" ry="6" stroke="#d7cdb8"/>
+      <path d="M158 128c47-13 49 58-7 50" stroke="#cecbbf" stroke-width="16"/>
+      <path d="M158 128c47-13 49 58-7 50" stroke="#f9f6ea" stroke-width="12"/>
+      <path d="M45 107Q103 88 161 107L154 177Q151 205 103 207Q55 205 52 177Z" fill={`url(#${uid}-ceramic)`} stroke="#c8c4b8" stroke-width="1.2"/>
+      <ellipse cx="103" cy="107" rx="58" ry="22" fill="#fffdf2" stroke="#cdc7b8" stroke-width="1.2"/>
+      <use href={`#${uid}-hot-surface`} transform="translate(-7 41)"/>
+      <path d="M58 133l3 39q2 15 12 19" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g class="takeaway-only">
+      <path d="M54 73L70 208Q110 226 150 208L166 73Z" fill={`url(#${uid}-paper)`} stroke="#cfc5b3" stroke-width="1.2"/>
+      <path d="M71 205Q110 219 149 205M60 88l14 110" stroke="#d5cbbb" stroke-width="1"/>
+      <ellipse cx="110" cy="73" rx="56" ry="20" fill="#fffdf2" stroke="#d5cbbb" stroke-width="1.3"/>
+      <use href={`#${uid}-hot-surface`} transform="translate(0 7)"/>
+      <g transform="translate(-27 184) scale(.8 .42)">
+        <path d="M56 67L59 51Q110 35 161 51L164 67" fill="#fffdf4" stroke="#d8d2c5" stroke-width="1.2"/>
+        <ellipse cx="110" cy="51" rx="51" ry="11" fill="#faf8ef" stroke="#d8d2c5"/>
+        <path d="M96 47q14-4 28 0l-1 3q-14-3-26 0Z" fill="#dbd6c8"/>
+        <path d="M53 63Q110 46 167 63L170 72Q110 94 50 72Z" fill="#f8f6ec" stroke="#d2cbbb" stroke-width="1.2"/>
+        <path d="M51 72Q110 91 169 72" stroke="#fffdf7" stroke-width="3"/>
+      </g>
+      <image href="/images/after-coffee-emblem.jpg" x="91" y="110" width="38" height="38" filter={`url(#${uid}-brown-emblem)`}/>
+      <text x="110" y="165" text-anchor="middle" fill="#94724f" font-family="sans-serif" font-size="9" font-weight="600" letter-spacing="2.8">AFTER</text>
+      <text x="110" y="177" text-anchor="middle" fill="#94724f" font-family="sans-serif" font-size="6.5" letter-spacing="2.2">COFFEE</text>
+    </g>
+    <DrinkBadge path={motif} tone={dark} hot />
+  </g>}
+</svg>

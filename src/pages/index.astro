@@ -1,0 +1,281 @@
+---
+import { categories, drinks, vietDrinks, pastas } from '../data/menu';
+import DrinkArt from '../components/DrinkArt.astro';
+import VietDrinkArt from '../components/VietDrinkArt.astro';
+import PastaArt from '../components/PastaArt.astro';
+import DrinkComposition from '../components/DrinkComposition.astro';
+import HeroDrinkPicker from '../components/HeroDrinkPicker.astro';
+import HeroPlaceGallery from '../components/HeroPlaceGallery.astro';
+import HeaderSocials from '../components/HeaderSocials.astro';
+import OffersSection from '../components/OffersSection.astro';
+import ShopClock from '../components/ShopClock.astro';
+import CornerWalk from '../components/CornerWalk.astro';
+import GuestVoices from '../components/GuestVoices.astro';
+import PastryMenu from '../components/PastryMenu.astro';
+import VisitDialog from '../components/VisitDialog';
+import '../styles/ui.css';
+import '../styles/global.css';
+const facebook = 'https://www.facebook.com/people/After-Coffee-PH/100088184349261/';
+const directions = 'https://www.google.com/maps/dir/?api=1&destination=630+Del+Fierro+St,+Gagalangin,+Tondo,+Manila';
+const arrow = 'M4 12h16m-7-7 7 7-7 7';
+const menuCount = drinks.length + vietDrinks.length;
+const categoryLabels: Record<string, string> = {
+  'Coffee-based': 'coffee-based', Signature: 'Signature', 'Non-coffee': 'non-coffee',
+  'Viet-Coffee': 'Viet-coffee', Pasta: 'pasta and pastries',
+};
+---
+<!doctype html>
+<html lang="en" class="overflow-x-clip" data-vessel="glass">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbdb93" />
+    <title>After Coffee PH | Coffee after anytime.</title>
+    <meta name="description" content="Explore the drinks at After Coffee PH. Find us at 630 Del Fierro St., Gagalangin, Tondo, Manila. Monday–Saturday, 3–11 PM." />
+    <link rel="icon" href="/images/after-coffee-emblem.jpg" type="image/jpeg" />
+    <link rel="preload" href="/fonts/newsreader-594fa0db.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans-ce21d6bd.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/images/after-coffee-space.jpg" as="image" fetchpriority="high" />
+  </head>
+  <body class="overflow-x-clip">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <div class="brand-group">
+      <div class="brand-signature"><ShopClock placement="header" />
+      <a href="#" class="brand" aria-label="After Coffee home" translate="no">
+        <span>after coffee<span class="brand-location">Gagalangin, Tondo</span></span>
+      </a></div>
+      <a class="nav-about" href="/who-we-are/">Who we are</a>
+      </div>
+      <HeaderSocials />
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#drinks">the Drinks</a><a href="#visit">our Place</a><VisitDialog client:load />
+        <a class="nav-contact" href={facebook} target="_blank" rel="noopener noreferrer">say Hello <span aria-hidden="true">↗</span><span class="sr-only"> on Facebook (opens a new tab)</span></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Coffee after<br/><em>anytime.</em></h1>
+          <p class="hero-description">A little company, and whatever comes after.<br/>Stay for a conversation, or take a quiet moment for yourself.</p>
+          <a href="#drinks" class="solid-link">Explore the drinks <svg viewBox="0 0 24 24" aria-hidden="true"><path d={arrow}/></svg></a>
+          <div class="hero-footnote"><span class="small-rule"></span><p>Find your cup in Gagalangin, Tondo.<br/><a href="#visit">Monday–Saturday, 3–11 PM</a></p></div>
+        </div>
+        <figure class="hero-image"><HeroDrinkPicker />
+          <HeroPlaceGallery />
+          <figcaption><span>A little corner of Tondo.</span><span>630 Del Fierro St.</span></figcaption>
+        </figure>
+      </section>
+
+
+      <section class="signatures" aria-labelledby="signature-title">
+        <div class="wrap">
+          <div class="section-intro"><div><h2 id="signature-title">The After signatures.</h2></div><p>Your first visit?<br/>Start with one of these.</p></div>
+          <div class="signature-grid">
+            {drinks.filter(d => d.category === 'Signature').map((drink, index) => <a class="signature-item" href={`#${drink.id}`} data-signature-link><span class="item-index">0{index + 1}</span><DrinkArt drink={drink} instance="signature"/><h3>{drink.name}</h3><span class="signature-serving">{drink.hot ? 'Hot or iced' : 'Iced only'} <span aria-hidden="true">↗</span></span></a>)}
+          </div>
+        </div>
+      </section>
+
+      <div class="menu-surface">
+      <section id="drinks" class="menu-section wrap" aria-labelledby="menu-title">
+        <div class="section-intro"><div><h2 id="menu-title">The drinks.</h2></div><p>Take your time finding your next cup before you order or drop by. We look forward to welcoming you.</p></div>
+        <div class="menu-search enhanced" role="search" aria-label="Drink menu">
+          <label for="drink-search" class="sr-only">Search drinks</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="drink-search" type="search" placeholder="Search for your next cup" autocomplete="off" spellcheck="false" aria-controls="drink-list" aria-describedby="menu-count" />
+          <button type="button" class="search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="menu-toolbar">
+          <div class="filter-group enhanced" role="group" aria-label="Filter drinks by category">
+            {['All drinks', ...categories].map((category, i) => <button type="button" data-filter={i ? category : 'all'} aria-pressed={i === 0}>{categoryLabels[category] || category}</button>)}
+          </div>
+          <div class="vessel-group enhanced" role="group" aria-label="Illustration vessel">
+            <button type="button" data-vessel="glass" aria-pressed="true">Dine-in (glass)</button><button type="button" data-vessel="takeaway" aria-pressed="false">Take-out (cup)</button>
+          </div>
+        </div>
+        <div class="menu-meta"><p id="menu-count" role="status" aria-live="polite">{menuCount} drinks to explore</p><span class="serving-note"><span class="cup-instruction enhanced">Tap a drink to see its composition. Use Iced/Hot to view the other glass or cup. </span></span></div>
+        <div class="drink-grid" id="drink-list">
+          {drinks.map(drink => <article class="drink-item" id={drink.id} data-menu-item data-category={drink.category}>
+            <div class="drink-visual">
+              <button class="drink-art-toggle" data-composition-trigger type="button" aria-label={`${drink.name} composition`} aria-controls={`${drink.id}-composition`} aria-expanded="true" disabled><DrinkArt drink={drink}/><span class="composition-hint enhanced">What’s inside <span aria-hidden="true">+</span></span></button>
+              <DrinkComposition id={drink.id} name={drink.name} composition={drink.composition}/>
+              <span class="drink-category">{categoryLabels[drink.category]}</span>
+            </div>
+            <div class="drink-details"><h3>{drink.name}</h3>
+              {drink.hot ? <>
+                <p class="serving-fallback">Hot or iced</p>
+                <div class="temperature-group enhanced" role="group" aria-label={`${drink.name} temperature`}>
+                  <button type="button" data-temperature="iced" aria-pressed="true">Iced</button>
+                  <button type="button" data-temperature="hot" aria-pressed="false">Hot</button>
+                </div>
+              </> : <p>Iced only</p>}
+              <dl class="drink-prices" aria-label={`${drink.name} prices in Philippine pesos`}>
+                {drink.prices.hot !== null && <div class="price-hot"><dt>Hot (1 size only)</dt><dd>₱{drink.prices.hot}</dd></div>}
+                <div class="price-iced"><dt>Mid-cup · 12 oz</dt><dd>₱{drink.prices.icedMid}</dd></div>
+                <div class="price-iced"><dt>Full-cup · 16 oz</dt><dd>₱{drink.prices.icedFull}</dd></div>
+              </dl>
+            </div>
+          </article>)}
+          {vietDrinks.map((drink, index) => <article class="drink-item viet-item" id={drink.id} data-menu-item data-category={drink.category}>
+            <div class="drink-visual">
+              <button class="drink-art-toggle" data-composition-trigger type="button" aria-label={`${drink.name} composition`} aria-controls={`${drink.id}-composition`} aria-expanded="true" disabled>
+                <VietDrinkArt drink={drink}/>
+                <span class="composition-hint enhanced">What’s inside <span aria-hidden="true">+</span></span>
+              </button>
+              <DrinkComposition id={drink.id} name={drink.name} composition={drink.composition}/>
+              <span class="drink-category">Viet-coffee <span class="viet-index">0{index + 1}</span></span>
+            </div>
+            <div class="drink-details"><h3>{drink.name}</h3>
+              {drink.hot ? <>
+                <p class="serving-fallback">Hot or iced</p>
+                <div class="temperature-group enhanced" role="group" aria-label={`${drink.name} temperature`}>
+                  <button type="button" data-temperature="iced" aria-pressed="true">Iced</button>
+                  <button type="button" data-temperature="hot" aria-pressed="false">Hot</button>
+                </div>
+              </> : <p class="viet-serving">Sizes from the shop’s menu</p>}
+              <dl class="drink-prices" aria-label={`${drink.name} prices in Philippine pesos`}>
+                {drink.hot && <div class="price-hot"><dt>Hot (1 size only)</dt><dd>{drink.hotPrice === null ? 'Ask the shop' : `₱${drink.hotPrice}`}</dd></div>}
+                {drink.sizes.map(size => <div class="price-iced"><dt>{size.label === '12 oz' ? 'Mid-cup' : 'Full-cup'} · {size.label}</dt><dd>₱{size.price}</dd></div>)}
+              </dl>
+            </div>
+          </article>)}
+        </div>
+        <div class="menu-empty" hidden><h3>No drinks found.</h3><p>Try another name or choose a different category.</p><button type="button" data-menu-reset>Reset search and filters</button></div>
+        <section class="pasta-section" aria-labelledby="pasta-title">
+          <h3 id="pasta-title">pasta and pastries</h3>
+          <p>Stop by or message us to find out which pastries and pasta are available today.</p>
+          <div class="pasta-grid">{pastas.map(dish => <article class="food-item" id={dish.id} data-food-item>
+            <div class="food-visual"><button class="food-art-trigger" data-composition-trigger type="button" aria-label={`${dish.name} composition`} aria-controls={`${dish.id}-composition`} aria-expanded="true" disabled><PastaArt dish={dish}/><span class="composition-hint enhanced">What’s inside <span aria-hidden="true">+</span></span></button></div>
+            <div class="food-details"><h4>{dish.name}</h4><DrinkComposition id={dish.id} name={dish.name} composition={dish.composition} food/><p class="food-price-note">Contact the shop for today’s price and availability.</p></div>
+          </article>)}</div>
+          <PastryMenu />
+          <div class="pasta-actions"><a class="text-link" href={facebook} target="_blank" rel="noopener noreferrer">Contact the shop <span aria-hidden="true">↗</span><span class="sr-only"> on Facebook (opens a new tab)</span></a><a class="text-link" href="#visit">Visit our place <span aria-hidden="true">↘</span></a></div>
+        </section>
+        <p class="price-note">Prices are from the shop’s supplied menu. Confirm current prices and availability with the shop.</p>
+        <p class="art-note">Drawn for After Coffee, using the shop’s glasses and takeaway cups as references. Ask the shop about ingredients and allergens.</p>
+      </section>
+
+      </div>
+      <OffersSection />
+
+      <section id="visit" class="visit-section" aria-labelledby="visit-title">
+        <div class="wrap visit-grid">
+          <div class="visit-heading"><h2 id="visit-title">Visit us in<br/>Gagalangin.</h2><ShopClock /><CornerWalk /></div>
+          <div class="visit-details">
+            <div class="visit-row"><span class="section-label">Find us</span><address>630 Del Fierro St.<br/>Gagalangin, Tondo, Manila</address><a class="text-link" href={directions} target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span><span class="sr-only"> (opens Google Maps in a new tab)</span></a></div>
+            <div class="visit-row hours-row">
+              <div class="shop-hours"><span class="section-label">Opening hours</span><dl><div><dt>Monday–Saturday</dt><dd>3–11 PM</dd></div><div><dt>Sunday</dt><dd>Closed</dd></div></dl></div>
+              <div class="collaboration-contact"><span class="section-label">For collaborations or inquiries</span><a class="email-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=aftercph%40gmail.com&amp;su=Collaboration%20or%20inquiry&amp;body=Hi%20After%20Coffee%2C%0A%0A" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span>aftercph@gmail.com</span><span class="email-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens a Gmail draft in a new tab)</span></a></div>
+            </div>
+            <div class="visit-row contact-row">
+              <div class="shop-contact"><span class="section-label">Contact the shop</span><a class="phone" href="tel:+639496238146">0949 623 8146</a><p class="contact-note">For today’s availability and any questions, get in touch with the shop.</p></div>
+              <div class="shop-socials"><span class="section-label">Come say hello on our socials</span><HeaderSocials contact /></div>
+            </div>
+            <GuestVoices />
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a href="#" class="footer-name" translate="no">after coffee</a><ShopClock placement="footer" /></div><p>See you around the corner.</p></div><div class="footer-bottom"><span>After Coffee PH, Gagalangin, Tondo</span><p class="footer-signature">Your coffee, uniquely crafted since 2023.</p><a href="#">Back to the top ↑</a></div></div></footer>
+    <script>
+      import { enableIngredientMotion } from '../scripts/ingredient-motion';
+      import { enablePhotoDepth } from '../scripts/photo-depth';
+      enablePhotoDepth();
+      document.documentElement.classList.add('js');
+      const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+      const items = document.querySelectorAll<HTMLElement>('[data-menu-item]');
+      const search = document.querySelector<HTMLInputElement>('#drink-search')!;
+      const clearSearch = document.querySelector<HTMLButtonElement>('.search-clear')!;
+      const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+      let category = new URL(location.href).searchParams.get('menu') || 'all';
+      const applyFilter = () => {
+        if (![...filters].some(button => button.dataset.filter === category)) category = 'all';
+        filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
+        const query = normalize(search.value);
+        let count = 0;
+        items.forEach(item => {
+          item.hidden = (category !== 'all' && item.dataset.category !== category) || !normalize(item.querySelector('h3')!.textContent!).includes(query);
+          if (!item.hidden) count++;
+        });
+        const pasta = category === 'Pasta';
+        document.querySelector('.cup-instruction')!.textContent = 'Tap a drink to see its composition. Use Iced/Hot to view the other glass or cup. ';
+        document.querySelector('#menu-count')!.textContent = pasta ? `2 pasta dishes · ${document.querySelectorAll('[data-pastry-item]').length} pastries · ask about today’s availability` : search.value.trim() ? `${count} drink${count === 1 ? '' : 's'} found` : `${count} drinks to explore`;
+        document.querySelector<HTMLElement>('.menu-empty')!.hidden = pasta || count !== 0;
+        document.querySelector<HTMLElement>('.pasta-section')!.hidden = !pasta;
+        ['.menu-search', '.vessel-group', '.serving-note', '.price-note', '.art-note'].forEach(selector => {
+          document.querySelector<HTMLElement>(selector)!.hidden = pasta;
+        });
+        clearSearch.hidden = !search.value;
+      };
+      const updateCategoryUrl = () => { const url = new URL(location.href); if (category === 'all') url.searchParams.delete('menu'); else url.searchParams.set('menu', category); history.replaceState(null, '', url); };
+      filters.forEach(button => button.addEventListener('click', () => { category = button.dataset.filter!; applyFilter(); updateCategoryUrl(); }));
+      search.addEventListener('input', applyFilter);
+      clearSearch.addEventListener('click', () => { search.value = ''; applyFilter(); search.focus(); });
+      const resetMenu = () => { category = 'all'; search.value = ''; applyFilter(); updateCategoryUrl(); };
+      document.querySelector('[data-menu-reset]')!.addEventListener('click', () => { resetMenu(); search.focus(); });
+      applyFilter();
+      document.querySelectorAll<HTMLAnchorElement>('[data-signature-link]').forEach(link => link.addEventListener('click', resetMenu));
+      const temperatureMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const setTemperature = (item: HTMLElement, temperature: string, animate: boolean) => {
+        document.querySelectorAll<SVGSVGElement>(`svg[data-drink="${item.id}"]`).forEach(art => {
+          art.classList.toggle('temperature-motion', animate && !temperatureMotion.matches);
+          art.dataset.temperature = temperature;
+        });
+        item.querySelectorAll<HTMLButtonElement>('.temperature-group button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.temperature === temperature)));
+      };
+      document.querySelectorAll<HTMLButtonElement>('.temperature-group button').forEach(button => button.addEventListener('click', event => {
+        setTemperature(button.closest<HTMLElement>('[data-menu-item]')!, button.dataset.temperature!, event.detail > 0);
+      }));
+      document.querySelectorAll<HTMLButtonElement>('[data-composition-trigger]').forEach(button => {
+        const panel = document.getElementById(button.getAttribute('aria-controls')!)!;
+        let dragStart: PointerEvent | undefined;
+        let dragged = false;
+        let drinkMotion: Animation | undefined;
+        let iconMotion: Animation | undefined;
+        panel.hidden = true;
+        button.setAttribute('aria-expanded', 'false');
+        button.disabled = false;
+        button.addEventListener('pointerdown', event => {
+          dragStart = event.pointerType === 'mouse' && event.button === 0 && (event.target as Element).closest('svg') ? event : undefined;
+          dragged = false;
+        });
+        button.addEventListener('pointermove', event => {
+          if (dragStart && (event.buttons & 1) && Math.hypot(event.clientX - dragStart.clientX, event.clientY - dragStart.clientY) > 6) dragged = true;
+        });
+        button.addEventListener('click', event => {
+          if (event.detail > 0 && dragged) return;
+          panel.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+          panel.hidden = !panel.hidden;
+          button.setAttribute('aria-expanded', String(!panel.hidden));
+          const visual = button.closest<HTMLElement>('.drink-visual');
+          if (visual) {
+            const animate = event.detail > 0 && !temperatureMotion.matches;
+            const easing = getComputedStyle(document.documentElement).getPropertyValue('--ease-out').trim();
+            drinkMotion?.cancel();
+            iconMotion?.cancel();
+            visual.classList.toggle('composition-motion', animate);
+            if (animate) {
+              drinkMotion = button.querySelector('svg')?.animate([
+                { transform: 'translateY(0) rotate(0deg) scale(1)' },
+                { transform: 'translateY(-10px) rotate(-3deg) scale(1.025)', offset: .4 },
+                { transform: 'translateY(0) rotate(0deg) scale(1)' },
+              ], { duration: 260, easing });
+              iconMotion = button.querySelector('.composition-hint>span')?.animate([{ scale: '.8' }, { scale: '1.18', offset: .5 }, { scale: '1' }], { duration: 200, easing });
+            }
+            if (!panel.hidden && animate) {
+              panel.animate([{ opacity: 0, transform: 'translateY(14px) scale(.97)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }], { duration: 200, easing });
+              panel.querySelectorAll('li').forEach((ingredient, index) => ingredient.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 200, delay: index * 20, easing, fill: 'backwards' }));
+            }
+          }
+        });
+      });
+      temperatureMotion.addEventListener('change', () => {
+        if (temperatureMotion.matches) document.querySelectorAll('.drink-visual').forEach(visual => visual.getAnimations({ subtree: true }).forEach(animation => animation.cancel()));
+      });
+      enableIngredientMotion();
+      const vessels = document.querySelectorAll<HTMLButtonElement>('button[data-vessel]');
+      vessels.forEach(button => button.addEventListener('click', () => { document.documentElement.dataset.vessel = button.dataset.vessel; vessels.forEach(other => other.setAttribute('aria-pressed', String(other === button))); }));
+    </script>
+  </body>
+</html>

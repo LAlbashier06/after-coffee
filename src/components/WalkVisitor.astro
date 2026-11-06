@@ -1,0 +1,52 @@
+---
+interface Props { stage: string }
+const { stage } = Astro.props;
+---
+    <g class="walker" data-walker={stage} hidden={stage !== 'outside'}>
+      <g class="walker-facing">
+      <ellipse cx="64" cy="246" rx="22" ry="4" fill="#4a2c2020"/>
+      <g class="walker-bob">
+        <g class="leg leg-back"><path d="M63 219v14l-10 10" stroke="#62734f" stroke-width="8" stroke-linecap="round"/><path d="M50 245h10" stroke="#4a2c20" stroke-width="5" stroke-linecap="round"/></g>
+        <g class="leg leg-front"><path d="M70 219v13l9 10" stroke="#4f6046" stroke-width="8" stroke-linecap="round"/><path d="M77 245h10" stroke="#4a2c20" stroke-width="5" stroke-linecap="round"/></g>
+        <path class="visitor-shirt" d="M49 194q2-13 16-13t16 13l-3 26H52z" fill="#f5e8d6" stroke="#d8bc92" stroke-width="1.5"/>
+        <path d="M56 187q5 13 18 27" stroke="#783d2b" stroke-width="3"/>
+        <path d="M70 205h14l2 17H72z" fill="#a76c46"/><path d="M74 205q-1-9 5-9t4 9" stroke="#783d2b" stroke-width="2" fill="none"/>
+        <g class="walking-arm"><path class="visitor-sleeve" d="M53 193l-9 16 9 6" stroke="#f5e8d6" stroke-width="8" stroke-linecap="round"/><circle cx="54" cy="216" r="4" fill="#e9bd90"/></g>
+        <g class="door-reaching-arm" data-door-hand={stage}>
+        <path class="visitor-sleeve" d="M78 192l9 10 7-4" stroke="#f5e8d6" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="94" cy="198" r="4" fill="#e9bd90"/>
+        </g>
+        <g class="takeaway-cup"><g class="takeaway-drinks"><path d="M88 178h15l-2 19H90z" fill="#fff3db" stroke="#a79077"/><path d="M87 179h17" stroke="#783d2b" stroke-width="3" stroke-linecap="round"/><path d="m93 189 3-5 3 5-3-1z" fill="#783d2b"/></g>
+        <g class="takeaway-pasta"><path d="M83 185h24l-3 14H86z" fill="#d6af74" stroke="#783d2b"/><path d="M82 184h26v4H82z" fill="#f5e8d6" stroke="#a79077"/><path d="M97 182v-10m-3 0v5h6v-5" fill="none" stroke="#f5e8d6" stroke-width="1.5"/></g>
+        <g class="takeaway-pastry"><path d="M85 174h20v25H85z" fill="#d6af74" stroke="#a79077"/><path d="m85 174 4 3 3-3 3 3 4-3 3 3 3-3" fill="none" stroke="#783d2b"/><path d="M89 188q6-8 12 0l-2 4h-8z" fill="#b8763e"/><path d="m93 185-1 6m5-6 1 6" stroke="#f5d49c"/></g></g>
+        <g class="girl-hair"><path d="M50 168q-5 8-3 20l10-1 1-22z" fill="#623b30"/><circle cx="48" cy="175" r="7" fill="#623b30"/></g>
+        <circle cx="65" cy="169" r="14" fill="#e9bd90"/>
+        <g class="boy-hair"><path d="M51 166q0-17 14-17t15 18z" fill="#783d2b"/><path d="M62 162h23" stroke="#783d2b" stroke-width="5" stroke-linecap="round"/></g>
+        <g class="girl-hair"><path d="M51 171q-7-25 12-22 20-3 18 22-12-2-16-12-2 8-14 12z" fill="#623b30"/><path d="m48 169 5 2" stroke="#b66a66" stroke-width="3" stroke-linecap="round"/></g>
+        <circle cx="72" cy="170" r="1.6" fill="#4a2c20"/><path d="M72 177q4 2 6-2" stroke="#783d2b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </g>
+      </g>
+    </g>
+
+<style>
+.walker{transform:translateX(0)}.walker-facing{transform-origin:65px 200px}
+:global([data-direction=left]) .walker-facing{transform:scaleX(-1)}
+.girl-hair,.takeaway-pasta,.takeaway-pastry{display:none}
+:global([data-visitor=girl]) .girl-hair{display:block}:global([data-visitor=girl]) .boy-hair{display:none}
+:global([data-visitor=girl]) .visitor-shirt{fill:#b66a66;stroke:#a05d59}:global([data-visitor=girl]) .visitor-sleeve{stroke:#b66a66}
+:global([data-cup=false]) .takeaway-cup{opacity:0}
+:global([data-order=pasta]) .takeaway-drinks,:global([data-order=pastry]) .takeaway-drinks{display:none}
+:global([data-order=pasta]) .takeaway-pasta,:global([data-order=pastry]) .takeaway-pastry{display:block}
+.leg{transform-box:fill-box;transform-origin:top center}.walking-arm{transform-box:fill-box;transform-origin:top right}.walker-bob{transform-origin:65px 245px}
+.walker{transform-origin:65px 245px;transform-box:view-box}.door-reaching-arm{transform-origin:78px 192px;transform-box:view-box}
+@media(prefers-reduced-motion:no-preference){
+:global([data-walking=true]) .leg-front{animation:little-step 650ms ease-in-out infinite alternate}
+:global([data-walking=true]) .leg-back{animation:little-step 650ms ease-in-out infinite alternate-reverse}
+:global([data-walking=true]) .walking-arm{animation:arm-swing 650ms ease-in-out infinite alternate}
+:global([data-walking=true]) .walker-bob{animation:little-bob 325ms ease-in-out infinite alternate}
+:global([data-paused=true]) :is(.leg,.walking-arm,.walker-bob){animation-play-state:paused}
+.takeaway-cup{transition:opacity 180ms ease-out}}
+@keyframes little-step{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes arm-swing{from{transform:rotate(-15deg)}to{transform:rotate(12deg)}}
+@keyframes little-bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+</style>

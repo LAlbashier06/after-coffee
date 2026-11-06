@@ -1,0 +1,166 @@
+{
+  "boxes": [
+    {
+      "src": "/images/offers/coffee-box-bottles-01-box-three-bottles",
+      "alt": "Three After Coffee bottles arranged inside a gift box",
+      "width": 2016,
+      "height": 1512
+    },
+    {
+      "src": "/images/offers/coffee-box-bottles-03-bottle-on-rattan-coaster",
+      "alt": "After Coffee bottle on a woven coaster beside coffee beans",
+      "width": 1124,
+      "height": 1276
+    },
+    {
+      "src": "/images/offers/coffee-box-bottles-04-bottle-with-after-coffee-bag",
+      "alt": "Bottled coffee with an After Coffee paper bag",
+      "width": 1124,
+      "height": 1276
+    },
+    {
+      "src": "/images/offers/coffee-box-bottles-02-open-box-and-brand-cards",
+      "alt": "An open coffee gift box with After Coffee cards",
+      "width": 1134,
+      "height": 2016
+    },
+    {
+      "src": "/images/offers/coffee-box-bottles-05-box-bottles-and-accessories",
+      "alt": "After Coffee gift box with bottles and branded accessories",
+      "width": 1536,
+      "height": 2040
+    }
+  ],
+  "cart": [
+    {
+      "src": "/images/offers/coffee-cart-03-cart-front-view",
+      "alt": "The wooden After Coffee cart with its espresso machine and branded sign",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "/images/offers/coffee-cart-02-cart-equipment-detail",
+      "alt": "A closer view of the espresso machine and counter on the coffee cart",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "/images/offers/coffee-cart-01-cart-at-venue",
+      "alt": "After Coffee cart set up inside an event venue",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "/images/offers/coffee-cart-04-latte-on-cart-counter",
+      "alt": "A cup of coffee with latte art on the cart counter",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "/images/offers/coffee-cart-05-cart-service-scene",
+      "alt": "Coffee being served from the After Coffee cart",
+      "width": 1536,
+      "height": 2048
+    }
+  ],
+  "tables": [
+    {
+      "src": "/images/offers/events-15-long-table-blue",
+      "alt": "A long table at After Coffee with a blue runner, flowers and place settings",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "/images/offers/events-04-long-table-pink",
+      "alt": "A long table with pink flowers, ribbons and a grazing spread",
+      "width": 1440,
+      "height": 1440
+    },
+    {
+      "src": "/images/offers/events-01-long-table-daylight",
+      "alt": "A long table set for a gathering beside the After Coffee wall sign",
+      "width": 1512,
+      "height": 2016
+    },
+    {
+      "src": "/images/offers/events-02-long-table-roses",
+      "alt": "A long table decorated with roses and candles in the evening",
+      "width": 1512,
+      "height": 2016
+    },
+    {
+      "src": "/images/offers/events-03-long-table-sage",
+      "alt": "A long table with a sage runner, flowers and candlelight",
+      "width": 1512,
+      "height": 2016
+    },
+    {
+      "src": "/images/offers/events-07-long-table-colorful",
+      "alt": "A table set with colorful flowers in individual vases",
+      "width": 1440,
+      "height": 1440
+    },
+    {
+      "src": "/images/offers/events-13-long-table-grazing",
+      "alt": "A long grazing table with food arranged along a paper runner",
+      "width": 1512,
+      "height": 2016
+    },
+    {
+      "src": "/images/offers/events-16-long-table-florals",
+      "alt": "A table with pastel flowers, candles and a blue runner",
+      "width": 1512,
+      "height": 2016
+    },
+    {
+      "src": "/images/offers/events-18-long-table-celebration",
+      "alt": "A table with a green runner, flowers and celebration decorations",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "/images/offers/events-09-painting-table",
+      "alt": "A long table prepared with small canvases, paints and flowers",
+      "width": 1536,
+      "height": 2048
+    }
+  ],
+  "details": [
+    {
+      "src": "/images/offers/events-05-pink-table-details",
+      "alt": "Pink flowers and a sweet grazing spread on a decorated table",
+      "width": 1440,
+      "height": 1440
+    },
+    {
+      "src": "/images/offers/events-06-grazing-table-detail",
+      "alt": "A close view of a grazing spread beside flowers and candles",
+      "width": 1440,
+      "height": 1693
+    },
+    {
+      "src": "/images/offers/events-14-window-display",
+      "alt": "A window-side table with flowers, a camera and favors",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "/images/offers/events-17-flowers-and-sign",
+      "alt": "A bouquet, celebration sign and decorations on a small table",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "/images/offers/events-10-paint-and-flowers-detail",
+      "alt": "Paint tubes and flowers arranged beside a candle",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "src": "/images/offers/events-11-paint-and-candle-detail",
+      "alt": "A close view of painting supplies, flowers and a candle holder",
+      "width": 1512,
+      "height": 2016
+    }
+  ]
+}

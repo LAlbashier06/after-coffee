@@ -1,0 +1,69 @@
+---
+interface Props { contact?: boolean }
+const { contact = false } = Astro.props;
+const links = [
+  { name: 'Facebook', label: 'Message via our Facebook page', href: 'https://web.facebook.com/people/After-Coffee-PH/100088184349261/?_rdc=1&_rdr#' },
+  { name: 'Instagram', label: 'Visit us on Instagram', href: 'https://www.instagram.com/aftercoffeeph' },
+  { name: 'TikTok', label: 'Follow along on TikTok', href: 'https://www.tiktok.com/@_aftercoffeeph?is_from_webapp=1&sender_device=pc' },
+];
+---
+
+<div class={contact ? 'contact-socials' : 'header-socials'} role="group" aria-label="After Coffee social media">
+  {links.map(({ name, label, href }) => (
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={contact ? undefined : `After Coffee on ${name} (opens a new tab)`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        {name === 'Facebook' && <path fill="currentColor" d="M14 22v-9h3l.5-3H14V8.1c0-1 .4-1.6 1.7-1.6h1.9V3.7a18 18 0 0 0-2.7-.2c-2.8 0-4.7 1.7-4.7 4.7V10H7v3h3.2v9z"/>}
+        {name === 'Instagram' && <g fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/>
+          <circle cx="12" cy="12" r="3.7"/>
+          <circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/>
+        </g>}
+        {name === 'TikTok' && <path fill="currentColor" d="M13 3h3.1c.4 2.4 1.8 3.8 4.2 4v3a8.1 8.1 0 0 1-4.2-1.4v6.9a5.6 5.6 0 1 1-5.6-5.6c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 0 0-1-.2 2.6 2.6 0 1 0 2.5 2.6z"/>}
+      </svg>
+      {contact && <><span>{label}<span class="sr-only"> (opens a new tab)</span></span><span class="social-arrow" aria-hidden="true">↗</span></>}
+    </a>
+  ))}
+</div>
+
+<style>
+  .contact-socials { display: grid; gap: 6px; }
+  .contact-socials a { display: grid; grid-template-columns: 32px minmax(0, 1fr) 14px; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; line-height: 1.5; }
+  .contact-socials svg { width: 32px; height: 32px; padding: 7px; border: 1px solid var(--ui-line); border-radius: 50%; background: var(--ui-surface); color: var(--ui-ink); }
+  .contact-socials a:hover > span:first-of-type, .contact-socials a:focus-visible > span:first-of-type { text-decoration: underline; text-underline-offset: 4px; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .contact-socials svg, .social-arrow { transition: transform 180ms cubic-bezier(.23, 1, .32, 1); }
+    .contact-socials a:hover svg { transform: rotate(-8deg); }
+    .contact-socials a:hover .social-arrow { transform: translate(2px, -2px); }
+  }
+  .header-socials { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .header-socials a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--ui-line);
+    border-radius: 50%;
+    background: var(--ui-surface);
+    color: var(--ui-ink);
+  }
+  .header-socials a::after {
+    position: absolute;
+    inset: 4px;
+    border: 1px solid currentColor;
+    border-radius: inherit;
+    opacity: .19;
+    content: '';
+    pointer-events: none;
+  }
+  .header-socials a:hover, .header-socials a:focus-visible {
+    border-color: var(--ui-active);
+    border-radius: 50%;
+    background: var(--ui-active);
+    color: var(--paper);
+  }
+  .header-socials svg { width: 20px; height: 20px; }
+  @media (max-width: 1050px) {
+    .header-socials { grid-area: socials; justify-self: start; }
+  }
+</style>

@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+
+const base = process.argv[2] || 'https://aftercoffeeph.netlify.app';
+const endpoint = new URL('/api/guestbook', base);
+const response = await fetch(`${endpoint}?limit=4`, { signal: AbortSignal.timeout(20000), cache: 'no-store' });
+assert.equal(response.status, 200, 'Guestbook function did not return HTTP 200.');
+assert.match(response.headers.get('content-type') || '', /application\/json/, 'The guestbook URL returned a webpage instead of the function.');
+const data = await response.json();
+assert.ok(Array.isArray(data.notes), 'Guest notes response is invalid.');
+if (endpoint.hostname === 'aftercoffeeph.netlify.app') assert.equal(data.mode, 'public', 'The public site is using preview storage.');
+const invalid = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(20000) });
+assert.equal(invalid.status, 422, 'Guestbook validation did not reject an empty note.');
+const home = await fetch(new URL('/', base), { signal: AbortSignal.timeout(20000), cache: 'no-store' });
+assert.equal(home.status, 200, 'Homepage did not load.');
+const html = await home.text();
+assert.doesNotMatch(html, /data-inquiry-form|after-coffee-inquiries/, 'The removed inquiry form is still present.');
+assert.match(html, /tel:\+639496238146/, 'Shop phone link is missing.');
+assert.match(html, /aftercph%40gmail.com/, 'Shop Gmail link is missing.');
+console.log(`Website guestbook responds and validates submissions: ${endpoint}`);
+console.log('Homepage and existing contact links are present. No private inquiry form is included.');
+console.log('No test note was created. Confirm saving with one real note and a second browser after deployment.');

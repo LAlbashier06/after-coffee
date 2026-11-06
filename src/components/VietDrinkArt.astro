@@ -1,0 +1,152 @@
+---
+import type { VietDrink } from '../data/menu';
+import DrinkBadge from './DrinkBadge.astro';
+interface Props { drink: VietDrink }
+const { drink } = Astro.props;
+const egg = drink.id.includes('egg-coffee');
+const grilled = drink.id === 'grilled-egg-coffee';
+const salty = drink.id === 'salty-coffee';
+const badge = grilled ? 'M110 112c8 12-8 17-6 26 1 9 16 10 19 1 4-12-13-15-13-27m-18 36h39' : egg ? 'M110 111c-12 0-20 20-20 29 0 20 40 20 40 0 0-9-8-29-20-29m-6 25h1m11-6h1m-2 15h1' : salty ? 'M95 119c15 0 26 9 28 18-4 15-24 17-34 10 13-1 16-7 6-28m0 0c9-14 22-10 25-5' : 'M100 114c-15 7-19 20-8 27 14 8 31-8 24-19-4-6-10-8-16-8m-6 24 16-20';
+const uid = `viet-${drink.id}`;
+const top = egg ? 84 : 52;
+const left = egg ? 49 : 65;
+const right = 220 - left;
+const radius = 110 - left;
+const rim = egg ? 15 : 12;
+const depth = grilled ? 37 : egg ? 27 : 8;
+const glass = `M${left} ${top}Q110 ${top + 22} ${right} ${top}L${right - 5} 206Q110 225 ${left + 5} 206Z`;
+const foamEdge = `M${left + 3} ${top + 3}Q110 ${top + 23} ${right - 3} ${top + 3}L${right - 5} ${top + depth}C148 ${top + depth + 6} 137 ${top + depth - 1} 119 ${top + depth + 3}S80 ${top + depth + 3} ${left + 5} ${top + depth - 1}Z`;
+---
+<svg class="viet-drink-art" data-drink={drink.id} data-temperature="iced" viewBox="0 0 220 250" fill="none" aria-hidden="true">
+  <defs>
+    <clipPath id={`${uid}-inside`}><path d={glass}/></clipPath>
+    <clipPath id={`${uid}-surface`}><ellipse cx="110" cy={top} rx={radius - 3} ry={rim - 2}/></clipPath>
+    <clipPath id={`${uid}-takeaway-inside`}><path d="M54 73Q110 49 166 73L150 208Q110 226 70 208Z"/></clipPath>
+    <linearGradient id={`${uid}-coffee`} x1="110" y1={top} x2="110" y2="215" gradientUnits="userSpaceOnUse">
+      <stop stop-color={egg ? '#694627' : salty ? '#98642e' : '#b48643'}/>
+      <stop offset=".5" stop-color={egg ? '#39251a' : salty ? '#805127' : '#916029'}/>
+      <stop offset="1" stop-color={egg ? '#1f1914' : salty ? '#694427' : '#56351e'}/>
+    </linearGradient>
+    <linearGradient id={`${uid}-foam`} x1="110" y1={top - rim} x2="110" y2={top + depth + 8} gradientUnits="userSpaceOnUse">
+      <stop stop-color={egg ? '#fff3c9' : '#f4e4bf'}/>
+      <stop offset=".45" stop-color={egg ? '#f1e6ae' : '#dcc394'}/>
+      <stop offset="1" stop-color={egg ? '#ccbd80' : '#b59158'}/>
+    </linearGradient>
+    <linearGradient id={`${uid}-white`} x1="82" y1="125" x2="138" y2="211" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#faf7e9"/><stop offset="1" stop-color="#d9d8ca"/>
+    </linearGradient>
+
+    <linearGradient id={`${uid}-ceramic`} x1="45" y1="140" x2="163" y2="160" gradientUnits="userSpaceOnUse"><stop stop-color="#e2dfd3"/><stop offset=".3" stop-color="#fffdf4"/><stop offset=".7" stop-color="#f4f1e6"/><stop offset="1" stop-color="#d4d1c7"/></linearGradient>
+    <linearGradient id={`${uid}-paper`} x1="55" y1="110" x2="165" y2="130" gradientUnits="userSpaceOnUse"><stop stop-color="#e7e3d7"/><stop offset=".35" stop-color="#fffdf5"/><stop offset=".8" stop-color="#f4f0e5"/><stop offset="1" stop-color="#ded8ca"/></linearGradient>
+    <filter id={`${uid}-brown-emblem`} color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .58  0 0 0 0 .45  0 0 0 0 .31  -3 -3 -3 6.54 0"/></filter>
+    <filter id={`${uid}-white-emblem`} color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -3 -3 -3 6.54 0"/></filter>
+    <g id={`${uid}-surface-art`}>
+  <ellipse data-art-part="surface" cx="110" cy={top} rx={radius - 2} ry={rim - 1} fill={egg ? `url(#${uid}-foam)` : `url(#${uid}-coffee)`}/>
+  {grilled && <g data-art-part="toasted-foam" data-viet-detail="toasted-top" clip-path={`url(#${uid}-surface)`}>
+    <ellipse cx="110" cy={top} rx={radius - 6} ry={rim - 3} fill="#81582f"/>
+    <g fill="#36231a">
+      <path d="M57 79 73 71 86 76 96 70 106 79 97 86 80 88 65 84Zm42-4 20-5 14 7 15-4 16 7-4 9-20-2-12 7-19-7Zm-37 11 18-3 12 9-17 4-12-4Zm36 3 13-6 10 3 13 9-19 4-14-5Zm41-5 12-3 14 8-7 8-18-4Z"/>
+      {Array.from({ length: 24 }, (_, i) => <ellipse cx={58 + (i * 17) % 104} cy={74 + (i * 7) % 23} rx={1.5 + i % 3} ry={.7 + i % 2}/>) }
+    </g>
+    <g fill="#e6c279">{Array.from({ length: 44 }, (_, i) => <circle cx={56 + (i * 23) % 110} cy={73 + (i * 11) % 25} r={i % 3 ? .55 : 1}/>)}</g>
+  </g>}
+  {egg && !grilled && <g data-art-part="chocolate-powder" data-viet-detail="chocolate-powder" clip-path={`url(#${uid}-surface)`}>
+    <path d="M64 79Q108 92 157 79Q143 97 111 98Q80 97 64 79Z" fill="#bc8559" opacity=".42"/>
+    {Array.from({ length: 88 }, (_, i) => {
+      const angle = i * 2.4;
+      const distance = Math.sqrt((i + .5) / 88);
+      return <circle cx={110 + Math.cos(angle) * distance * 44} cy={87 + Math.sin(angle) * distance * 8} r={i % 5 ? .8 : 1.5} fill={['#683a28', '#8a5034', '#af7549'][i % 3]} opacity={i % 4 ? .85 : .55}/>;
+    })}
+  </g>}
+    </g>
+    <g id={`${uid}-iced-art`}>
+
+  <ellipse cx="110" cy="225" rx={egg ? 72 : 59} ry="8" fill="#4a2c20" opacity=".07"/>
+  <ellipse cx="110" cy="217" rx={egg ? 65 : 52} ry="9" fill="#6a4b36" opacity=".1"/>
+  <path d={glass} fill="#fff8e8" fill-opacity=".2" stroke="#bcb4a5" stroke-width="1.5"/>
+  <g clip-path={`url(#${uid}-inside)`}>
+    <path data-art-part="coffee" d={glass} fill={`url(#${uid}-coffee)`}/>
+    {salty && <g id={`${uid}-cream`} data-art-part="cream" data-viet-detail="white-base" fill={`url(#${uid}-white)`}>
+      <path d="M64 129c7 4 5 16 13 12s4 19 13 12 6-24 13-17 4 23 14 17 5-28 12-19 6 17 12 9 7-12 16-8v85H64Z"/>
+      <path d="M67 109c7 0 4 18 12 20l4 11-12-4Zm24 13 6-9 2 25-5 8Zm37 6c6-4 5-19 10-19l-1 31-9 5Z"/>
+      <path d="M75 162q34 10 71-1m-69 14q32 10 67 0m-65 14q30 9 63 0" stroke="#b3b2a5" stroke-width="1.1" fill="none" opacity=".4"/>
+    </g>}
+    <path data-art-part="foam" d={foamEdge} fill={`url(#${uid}-foam)`}/>
+    {egg && <g stroke="#fff5d8" stroke-width="2" opacity=".15">
+      {Array.from({ length: 9 }, (_, i) => <path d={`M${left + 11 + i * 12} ${top + 27}l${(4 - i) * .8} 112`}/>)}
+    </g>}
+  </g>
+  <g id={`${uid}-iced-top`}>
+  <use href={`#${uid}-surface-art`}/>
+  {!egg && <g data-viet-detail={salty ? 'pale-rim-and-ice' : 'crema-and-ice'}>
+    <ellipse cx="110" cy={top + 2} rx={radius - 4} ry="10" fill={salty ? '#f5edd8' : '#ead29c'} opacity={salty ? '.35' : '.75'}/>
+    <g fill={salty ? '#865b31' : '#8d622f'} opacity=".65">
+      <ellipse cx="95" cy={top + 4} rx="7" ry="3"/><ellipse cx="124" cy={top + 5} rx="9" ry="4"/>
+      <circle cx="85" cy={top + 1} r="1.6"/><circle cx="116" cy={top - 4} r="1.1"/><circle cx="137" cy={top + 1} r="1.7"/>
+    </g>
+    <g data-art-part="ice" fill="#fff9e7" fill-opacity=".28" stroke="#fff9eb" stroke-opacity=".6" stroke-width="1">
+      <path d={`m76 ${top - 1} 18-8 13 11-15 10-15-5Z`}/>
+      <path d={`m111 ${top - 8} 19 4 8 13-19 4-13-10Z`}/>
+      <path d={`m97 ${top + 12} 22-5 10 13-20 12-16-6Z`}/>
+      <path d={`m130 ${top + 13} 15-6 5 12-10 9-12-6Z`}/>
+    </g>
+    <g fill="#fff5dd" opacity=".65">{Array.from({ length: 17 }, (_, i) => <circle cx={76 + (i * 17) % 68} cy={top + 7 + (i * 11) % 8} r={i % 3 ? .55 : 1}/>)}</g>
+  </g>}
+  {egg && <g fill="#fff9dd" opacity=".5">{Array.from({ length: 15 }, (_, i) => <circle cx={58 + (i * 23) % 104} cy={top + depth - 1 + i % 4} r={i % 3 ? .65 : 1.1}/>)}</g>}
+  </g>
+  <ellipse cx="110" cy={top} rx={radius} ry={rim} stroke="#aaa598" stroke-width="1.5"/>
+  <path d={`M${left + 4} ${top + 13}l4 113M${right - 5} ${top + 12}l-4 110`} stroke="#fff9ec" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+  <path d={`M${left + 6} 207q${radius - 6} 18 ${radius * 2 - 12} 0`} stroke="#f6f1e5" stroke-width="4" opacity=".8"/>
+    </g>
+  </defs>
+  <g class="iced-only">
+      <g class="glass-only"><use href={`#${uid}-iced-art`}/></g>
+      <g class="takeaway-only">
+        <ellipse cx="110" cy="224" rx="62" ry="8" fill="#4a2c20" opacity=".07"/>
+        <g clip-path={`url(#${uid}-takeaway-inside)`}>
+          <path data-art-part="coffee" d="M54 73L70 208Q110 226 150 208L166 73Z" fill={`url(#${uid}-coffee)`}/>
+          {salty && <use href={`#${uid}-cream`} transform="translate(-11 0) scale(1.1 1)"/>}
+        </g>
+        {egg ? <g data-art-part="egg-foam">
+          <path d={foamEdge} fill={`url(#${uid}-foam)`} transform="translate(7.7 -5.4) scale(.93)"/>
+          <use href={`#${uid}-surface-art`} transform="translate(7.7 -5.4) scale(.93)"/>
+        </g> : <use href={`#${uid}-iced-top`} transform="translate(-27.5 20) scale(1.25 1)"/>}
+        <path d="M54 73L70 208Q110 226 150 208L166 73" stroke="#c8bea9" stroke-width="1.4"/>
+        <ellipse cx="110" cy="73" rx="56" ry="15" stroke="#d2ccbb" stroke-width="2"/>
+        {!egg && <ellipse cx="110" cy="69" rx="58" ry="14" fill="#fffdf4" fill-opacity=".08" stroke="#eee7d7" stroke-width="1.5"/>}
+        <path d="m60 90 13 111m87-111-13 111M71 207q39 14 78 0" stroke="#fff9ea" stroke-width="2.5" opacity=".4"/>
+        <image href="/images/after-coffee-emblem.jpg" x="91" y="119" width="38" height="38" filter={`url(#${uid}-white-emblem)`}/>
+        <text x="110" y="174" text-anchor="middle" fill="#fff9ee" font-family="sans-serif" font-size="8" letter-spacing="2.4">AFTER</text>
+        <text x="110" y="185" text-anchor="middle" fill="#fff9ee" font-family="sans-serif" font-size="6" letter-spacing="2">COFFEE</text>
+      </g>
+    <DrinkBadge path={badge} tone="#906344" />
+  </g>
+  {drink.hot && <g class="hot-only">
+    <g class="glass-only">
+      <ellipse cx="106" cy="214" rx="77" ry="12" fill="#e9e1cf" stroke="#cfc5b0" stroke-width="1"/>
+      <ellipse cx="106" cy="212" rx="57" ry="6" stroke="#d7cdb8"/>
+      <path d="M158 128c47-13 49 58-7 50" stroke="#cecbbf" stroke-width="16"/>
+      <path d="M158 128c47-13 49 58-7 50" stroke="#f9f6ea" stroke-width="12"/>
+      <path d="M45 107Q103 88 161 107L154 177Q151 205 103 207Q55 205 52 177Z" fill={`url(#${uid}-ceramic)`} stroke="#c8c4b8" stroke-width="1.2"/>
+      <ellipse cx="103" cy="107" rx="58" ry="22" fill="#fffdf2" stroke="#cdc7b8" stroke-width="1.2"/>
+      <use href={`#${uid}-surface-art`} transform="translate(-1.5 27.2) scale(.95)"/>
+      <path d="M58 133l3 39q2 15 12 19" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g class="takeaway-only">
+      <path d="M54 73L70 208Q110 226 150 208L166 73Z" fill={`url(#${uid}-paper)`} stroke="#cfc5b3" stroke-width="1.2"/>
+      <path d="M71 205Q110 219 149 205M60 88l14 110" stroke="#d5cbbb" stroke-width="1"/>
+      <ellipse cx="110" cy="73" rx="56" ry="20" fill="#fffdf2" stroke="#d5cbbb" stroke-width="1.3"/>
+      <use href={`#${uid}-surface-art`} transform="translate(7.7 -5.4) scale(.93)"/>
+      <g transform="translate(-27 184) scale(.8 .42)">
+        <path d="M56 67L59 51Q110 35 161 51L164 67" fill="#fffdf4" stroke="#d8d2c5" stroke-width="1.2"/>
+        <ellipse cx="110" cy="51" rx="51" ry="11" fill="#faf8ef" stroke="#d8d2c5"/>
+        <path d="M96 47q14-4 28 0l-1 3q-14-3-26 0Z" fill="#dbd6c8"/>
+        <path d="M53 63Q110 46 167 63L170 72Q110 94 50 72Z" fill="#f8f6ec" stroke="#d2cbbb" stroke-width="1.2"/>
+      </g>
+      <image href="/images/after-coffee-emblem.jpg" x="91" y="110" width="38" height="38" filter={`url(#${uid}-brown-emblem)`}/>
+      <text x="110" y="165" text-anchor="middle" fill="#94724f" font-family="sans-serif" font-size="9" letter-spacing="2.8">AFTER</text>
+      <text x="110" y="177" text-anchor="middle" fill="#94724f" font-family="sans-serif" font-size="6.5" letter-spacing="2.2">COFFEE</text>
+    </g>
+    <DrinkBadge path={badge} tone="#906344" hot />
+  </g>}
+</svg>

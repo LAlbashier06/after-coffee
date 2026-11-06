@@ -1,0 +1,88 @@
+---
+interface Props { pastry: { id: string; kind: string } }
+const { pastry } = Astro.props;
+const k = pastry.kind, uid = `pastry-${pastry.id}`;
+const dark = k === 'double-chocolate';
+const boat = k === 'strawberry';
+const rolled = ['double-chocolate', 'chocolate'].includes(k);
+---
+<svg class="pastry-art" viewBox="0 0 320 250" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${uid}-crust`} x1="115" y1="60" x2="195" y2="205" gradientUnits="userSpaceOnUse"><stop stop-color={dark ? '#b57a4a' : '#f3cc7b'}/><stop offset=".4" stop-color={dark ? '#9a5f36' : '#d89b4d'}/><stop offset="1" stop-color={dark ? '#6b402a' : '#a9602f'}/></linearGradient>
+    <linearGradient id={`${uid}-fold`} x1="130" y1="85" x2="185" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#f6dc9b"/><stop offset="1" stop-color="#b97635"/></linearGradient>
+    <clipPath id={`${uid}-rolled-clip`}><path d="M64 171q-11-31 7-67 6-13 22-17l129-9q17 0 27 18l16 56q9 29-11 41-21 12-48 7l-108 4q-25-5-34-33Z"/></clipPath>
+  </defs>
+  <ellipse class="pastry-shadow" cx="160" cy="210" rx="107" ry="14" fill="#6d513318"/>
+  <g class="pastry-plate"><ellipse cx="160" cy="192" rx="132" ry="38" fill={k === 'kouign' ? '#514b40' : k === 'strawberry' || k === 'butter' ? '#b49160' : '#f4efe4'} stroke={k === 'kouign' ? '#393a32' : '#c2b28f'} stroke-width="1.5"/><ellipse cx="160" cy="189" rx="119" ry="28" stroke={k === 'kouign' ? '#7c7869' : '#d1bc92'} stroke-width="1"/></g>
+  <g class="pastry-body" data-pastry-part="body">
+    {k.startsWith('banana-') && <>
+      <path d="m78 183 2-89q0-14 15-20 58-24 130 0l12 11v102l-14 14-128-4z" fill="#a46637" stroke="#75462c" stroke-width="2"/>
+      <path d="m80 94 14-9q67-22 130 2v112l-126-4-20-14z" fill="#d6ae70" stroke="#b08049" stroke-width="1.5"/>
+      <path d="M79 95q-4-23 18-27 75-21 130 6l11 11-15 9q-64-26-144 1z" fill="#815032"/>
+      <path d="M225 94v105l14-12V85z" fill="#8b5534"/>
+      {Array.from({length:28},(_,i)=><ellipse cx={96+i%7*17} cy={112+Math.floor(i/7)*22+(i%3)*3} rx={i%2?2:1.4} ry={i%2?1.5:2} fill="#b68e58" opacity=".65"/>)}
+      <g class="pastry-topping" data-art-part="pastry-topping" data-pastry-part="bread-topping">
+        {k === 'banana-chip' ? <>{[[112,100],[157,119],[194,101],[128,159],[188,169],[162,151],[101,142],[211,139]].map(([x,y])=><path d={`m${x} ${y} 5-4 5 7-3 5-7-1z`} fill="#62402e"/>)}</> : <>{[[111,89],[142,80],[176,82],[204,89]].map(([x,y],i)=><g transform={`translate(${x} ${y}) rotate(${i%2?20:-20})`}><path d="M-9-3q-3-8 4-8 4-4 6 2 7-4 10 3 5 4-1 8 2 8-4 8-5 5-8-1-8 3-9-3z" fill="#d4b37a" stroke="#997445" stroke-width="1"/><path d="M-3-8q6 5 2 16m-6-10 7 2m1-5 6 3" stroke="#997445" stroke-width="1"/></g>)}</>}
+      </g>
+    </>}
+    {rolled && <>
+      <path d="M64 171q-11-31 7-67 6-13 22-17l129-9q17 0 27 18l16 56q9 29-11 41-21 12-48 7l-108 4q-25-5-34-33Z" fill={`url(#${uid}-crust)`} stroke={dark ? '#70462f' : '#b8783c'} stroke-width="2"/>
+      <g class="pastry-fine-layers" data-art-part="rolled-layers" clip-path={`url(#${uid}-rolled-clip)`}>{Array.from({length:17},(_,i)=><path d={`M${97+i%3*2} ${92+i*5.4}q${62-i*.4} ${-19+i*.2} ${142-i*.6} ${-4+i*.15}`} stroke={i%2 ? (dark?'#bd8c5c':'#ecc583') : (dark?'#845331':'#bd7c3d')} stroke-width={i%3?'.9':'1.3'} stroke-linecap="round"/>)}</g>
+      <path d="M72 136q-21 13-8 43 14 24 40 14 28-12 18-37-10-20-31-14-19 5-14 24 5 13 18 8 10-5 2-13" stroke={dark ? '#c79665' : '#f1cf88'} stroke-width="4" stroke-linecap="round"/>
+      <path clip-path={`url(#${uid}-rolled-clip)`} d="M80 132q-15 15-6 34m14-31q-8 10-6 20m30 26q54 10 101-1M95 113q64-38 139-1M104 96q54-28 104-10M127 72q43-11 67 5M127 131q57-26 115 0m-110 20q54-20 112 4m-104 16q43-10 94 5" stroke={dark ? '#c7976c' : '#efd092'} stroke-width="2" stroke-linecap="round"/>
+      <path d="M87 172q11-11 22 0l-2 12H92z" fill="#503025"/>
+      {dark && <g class="pastry-topping" data-art-part="pastry-topping" data-pastry-part="chocolate"><path d="M80 113q65-41 154-9M69 135q84-43 181-9M70 154q90-42 186-10M84 175q87-38 166-14M113 193q75-32 119-18" stroke="#40291f" stroke-width="5" stroke-linecap="round"/><path d="M80 112q65-41 154-9m-165 31q84-43 181-9" stroke="#80604c" stroke-width="1" stroke-linecap="round"/></g>}
+    </>}
+    {k === 'spinach' && <>
+      <path d="M43 126q3-16 24-28l69-33 99 48q21 13 35 45l-17 34-66 14-113-47z" fill={`url(#${uid}-crust)`} stroke="#a96f37" stroke-width="1.5"/>
+      <path d="m69 122 69-40 92 43 18 35-61 27-100-38z" fill="#ddca78" stroke="#ba9b54"/>
+      <g class="pastry-topping" data-art-part="spinach-filling" data-pastry-part="filling">
+        {['M105 109q-8-12 2-14 8 3 8 14 13-8 16 3-3 11-15 12-13 4-11-15Z','M142 112q5-13 17-11 13 8 5 20-3 7-15 9-13-8-7-18Z','M178 125q-7-15 5-14 11 1 14 10 14-4 15 8 4 12-11 16-18-2-23-20Z','M118 140q12-9 20 0 8 8-4 20-17 3-24-7-5-10 8-13Z','M161 149q4-17 16-10 12 11 5 25-10 8-20-2Z','M205 152q13-13 19 0 2 14-12 16-15-2-7-16Z'].map((d,i)=><path d={d} fill={i%2 ? '#5d7046' : '#77864d'} stroke="#a9ad66" stroke-width=".6"/>)}
+        <path d="M116 115q18 1 21 14m13-17q8 18 29 13m-57 19q27-5 42 10m19-13 22 8" stroke="#efdfa0" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g class="pastry-layers" data-art-part="croissant-rim"><path d="m46 130 36 18 106 47 64-20 13-16-10 35-64 18-116-49z" fill={`url(#${uid}-fold)`} stroke="#ad713a" stroke-width="1.5"/>
+      {Array.from({length:7},(_,i)=><path d={`M${51+i*1.8} ${134+i*3.4} 188 ${199+i*1.7}q43-9 70-25`} stroke={i%2?'#bd8648':'#f0d18e'} stroke-width="1.15"/>)}
+      <path d="m52 122 19-24 12 50m152-35 23 23-5 35" stroke="#efc97f" stroke-width="3"/></g>
+    </>}
+    {k === 'quiche' && <>
+      <path d="M75 82q0-11 12-13l133-4q14 1 17 14l26 103q1 17-17 20l-150 4q-19-1-22-17L57 109q-3-16 18-27Z" fill={`url(#${uid}-crust)`} stroke="#a86b36" stroke-width="1.7"/>
+      <path d="m91 95 111-5 29 77-124 10z" fill="#e8d58d" stroke="#b5a360"/>
+      <g class="pastry-topping" data-art-part="quiche-filling" data-pastry-part="filling">
+        {[[109,109],[126,119],[148,107],[171,121],[191,111],[204,137],[179,145],[151,137],[120,143],[136,159],[165,162],[199,157]].map(([x,y],i)=><g transform={`translate(${x} ${y}) rotate(${i*27})`}><path d="M-9-2q7-11 14-2 7 8-5 11-10 3-9-9z" fill={i%2?'#647245':'#899157'}/><path d="m-4 3 7-5" stroke="#b1b47a" stroke-width="1"/></g>)}
+        <path d="M112 121q15 10 31-2m12 8 22 7m-49 19 23-4m22 5 18-3" stroke="#f6e7b3" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="pastry-layers" data-art-part="quiche-corners">
+        <path d="M65 95q17-17 29-24l20 26-18 25zM220 66q14 8 17 20l-21 27-14-23zM262 182q-12 20-28 20l-22-30 20-18zM76 188q3 17 21 18l24-29-18-12z" fill={`url(#${uid}-fold)`} stroke="#b47b3c" stroke-width="1.5"/>
+        <path d="M83 82 102 104m-25-14 19 21M222 79l-14 22m19-15-12 23M248 181l-20-13m15 21-21-14M92 191l16-17m-23 12 15-19" stroke="#f1d397" stroke-width="1.4" stroke-linecap="round"/>
+        {Array.from({length:5},(_,i)=><path d={`M${86+i} ${189+i*2.8}q69 10 164-4`} stroke={i%2?'#be8746':'#efd08f'} stroke-width="1.15"/>)}
+      </g>
+    </>}
+    {boat && <>
+      <path d={k === 'strawberry' ? 'M52 169 75 91q3-15 20-18l139-3 34 88-32 40-147-1z' : k === 'quiche' ? 'M62 171 77 85l154-9 31 99-38 25-128-2z' : 'M52 120 82 75l149 15 41 77-33 30-140-9z'} fill={`url(#${uid}-crust)`} stroke="#ae7136" stroke-width="2"/>
+      <path d="M65 158 86 91l33 18 93-10 29 60-24 24-112-1z" fill={k === 'strawberry' ? '#a7483d' : '#d6c876'}/>
+      <g class="pastry-topping" data-art-part="pastry-topping" data-pastry-part="filling">
+        {k === 'strawberry' ? <>{[[117,129],[149,112],[179,122],[202,144],[160,150],[121,157]].map(([x,y],i) => <g transform={`translate(${x} ${y}) rotate(${i%2 ? 15 : -14})`}><path d="M-14 0q0-11 12-10Q14-9 13 4 6 16-6 13-16 10-14 0Z" fill={i%2 ? '#9b3436' : '#b84240'} stroke="#813634"/><path d="M-9-2q5-6 12-4" stroke="#dc8371" stroke-width="2" stroke-linecap="round"/></g>)}</> : <>{[[118,120],[146,112],[173,125],[199,135],[143,149],[185,154]].map(([x,y],i) => <g transform={`translate(${x} ${y}) rotate(${i*35})`}><path d="M-12-4Q0-17 10-4 9 12-7 13-5 4-12-4Z" fill={i%2 ? '#62703c' : '#798748'}/><path d="M-6 6 6-5" stroke="#abb56a" stroke-width="1.5"/></g>)}</>}
+      </g>
+      <g class="pastry-layers" data-art-part="pastry-folds"><path d="M54 168q60-24 112-7 54 11 100-7l-13 25q-44 24-109 5-41-11-68 10z" fill={`url(#${uid}-fold)`} stroke="#b57b3e" stroke-width="2"/><path d="M60 175q50-20 100-4 62 18 100-5M67 183q44-18 92-3 53 14 91-4M78 191q44-12 80-2 48 14 80-2M74 92l31 18-16 48m143-83-22 25 29 57" stroke="#e9bc70" stroke-width="2" stroke-linecap="round"/></g>
+    </>}
+    {k === 'cheese' && <>
+      <path d="M76 179q-25-20-10-56l30-43q28-20 67-13 42-7 75 29 35 36 11 72-26 30-77 33-63 8-96-22Z" fill={`url(#${uid}-crust)`} stroke="#ad6e37" stroke-width="2"/>
+      <path d="M84 185q-23-38 18-58 41-21 72 0 36 29 1 53-32 22-59 1-20-18 1-31 22-13 42 0 13 12-2 20-13 7-23-2" stroke="#e9bd77" stroke-width="4" stroke-linecap="round"/>
+      <g class="pastry-layers" data-art-part="pastry-folds"><path d="M93 84q56-24 107 3l43 29q-57 3-92-16-30 2-58-16Z" fill={`url(#${uid}-fold)`} stroke="#b8783d" stroke-width="2"/><path d="m115 69 23 36q37 14 75 5l-16-26z" fill="#d59a50" stroke="#b4783c"/><path d="M104 92q60 35 129 29m-135-10q55 34 139 21m-139-3q58 30 138 11" stroke="#f2cd8b" stroke-width="2"/></g>
+    </>}
+    {k === 'ham' && <>
+      <path d="M73 160q-13-30 6-56 12-17 42-27 29-13 53-8l41 18q35 18 40 49 5 30-17 47-37 24-111 17-39-2-54-40Z" fill={`url(#${uid}-crust)`} stroke="#b67639" stroke-width="2"/>
+      <g class="pastry-layers" data-art-part="pastry-folds"><path d="m89 109 88 35 67-22m-163 1 91 35 69-22m-161 4 85 32 68-19m-153 3 77 31 66-19m-139 2 63 27 62-16" stroke="#edc179" stroke-width="3" stroke-linecap="round"/></g>
+      <g class="pastry-topping" data-art-part="pastry-topping" data-pastry-part="topping">{Array.from({length:22},(_,i)=><path d={`m${145+i%6*10} ${91+Math.floor(i/6)*10} 3 2m-1-4 2 3`} stroke={i%2 ? '#6e713e' : '#695336'} stroke-width="1.5" stroke-linecap="round"/>)}</g>
+    </>}
+    {k === 'kouign' && <>
+      <path d="M75 121v53q8 28 82 32 75-2 88-29v-57z" fill={`url(#${uid}-crust)`} stroke="#a36732" stroke-width="2"/><path d="M78 145q75 37 163 0m-159 14q80 36 155 0m-151 15q72 30 149 0m-138 16q57 21 125 0" stroke="#bf8445" stroke-width="2"/>
+      <g class="pastry-topping" data-art-part="pastry-topping" data-pastry-part="spiral"><ellipse cx="160" cy="120" rx="86" ry="42" fill="#ce9346" stroke="#955d2d" stroke-width="3"/><ellipse cx="160" cy="118" rx="74" ry="33" stroke="#e3b05e" stroke-width="3"/><ellipse cx="160" cy="118" rx="61" ry="26" stroke="#a8692d" stroke-width="3"/><ellipse cx="160" cy="117" rx="48" ry="20" stroke="#efc675" stroke-width="3"/><path d="M129 116q0-13 31-13t31 15q-4 13-31 12t-25-12q8-11 28-7" stroke="#9e632d" stroke-width="3" stroke-linecap="round"/><path d="M104 96q30-16 68-9m21 5 16 8" stroke="#f6dca0" stroke-width="2" stroke-linecap="round"/></g>
+    </>}
+    {k === 'butter' && <>
+      <path d="M52 171q18-4 29-33 13-42 47-56l38-15q28 5 43 28 16-3 26 19 6 30 33 43l-13 25q-30 5-52-7-27 32-76 23-26 2-45-14l-22 5z" fill={`url(#${uid}-crust)`} stroke="#ae6e32" stroke-width="2"/>
+      <g class="pastry-layers" data-art-part="pastry-folds"><path d="m120 87 43 92m-57-80 36 90m-48-74 30 76m51-113 7 99m10-91 11 83m11-66 10 65m7-42 11 42" stroke="#edc680" stroke-width="3" stroke-linecap="round"/><path d="M121 86q36-31 61-3l-15 106q-31 22-56-1z" fill={`url(#${uid}-fold)`} stroke="#b97b3b" stroke-width="2"/><path d="M122 100q29-13 56 2m-58 13q27-13 56 2m-58 13q28-12 55 1m-56 14q27-11 53 0m-55 16q25-12 52-2m-53 17q20-11 50-3" stroke="#f3d392" stroke-width="2"/></g>
+    </>}
+  </g>
+  <g class="pastry-crumbs" opacity="0">{[[92,209],[130,214],[204,210],[226,202],[109,204]].map(([x,y],i)=><path d={`m${x} ${y} 3 -2 3 4-4 1z`} fill={i%2 ? '#d4a35f' : '#b97d3b'}/>)}</g>
+</svg>

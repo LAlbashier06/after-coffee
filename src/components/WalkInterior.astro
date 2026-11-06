@@ -1,0 +1,100 @@
+---
+import WalkVisitor from './WalkVisitor.astro';
+interface Props { stage: 'dining' | 'counter' }
+const { stage } = Astro.props;
+---
+<svg viewBox="0 30 500 260" role="img" aria-label={stage === 'dining' ? 'Illustrated café seating: friends with coffee, a guest typing on a laptop, and a couple together' : 'Illustrated After Coffee counter with two women baristas in branded aprons'}>
+  <rect x="16" y="49" width="468" height="207" rx="5" fill="#f5e8d6"/>
+  <path d="M257 49h222q5 0 5 5v202H257z" fill="#b78462"/>
+  <path d="M16 208h468v48H16z" fill="#afa595"/>
+  <path d="M16 242h468m-420-34-18 48m96-48-7 48m91-48v48m91-48 10 48m84-48 23 48" stroke="#8f887b" stroke-width="1"/>
+  <path d="M25 255h450" stroke="#783d2b" stroke-opacity=".3"/>
+  {stage === 'dining' ? <>
+    <rect x="31" y="66" width="140" height="84" fill="#cbd7ca" stroke="#fff3db" stroke-width="5"/>
+    <path d="M78 67v82m46-82v82m-91-40h136" stroke="#fff3db" stroke-width="4"/>
+    <rect x="34" y="160" width="135" height="26" rx="8" fill="#b29a7c"/><path d="M38 184h128v12H38z" fill="#a67949"/>
+    <path d="M350 59v22" stroke="#78553b" stroke-width="2"/><circle cx="350" cy="93" r="13" fill="#fff3db"/>
+    <g class="friends">
+      <g class="customer-nod"><path d="M56 142q4-14 17-14t18 17v24H56z" fill="#62734f"/><circle cx="74" cy="119" r="12" fill="#bd895f"/><path d="M62 118q0-15 13-14t12 14z" fill="#4a2c20"/></g>
+      <g class="customer-nod other"><path d="M118 146q2-16 15-16t17 16v21h-32z" fill="#b66a66"/><circle cx="132" cy="120" r="12" fill="#e9bd90"/><path d="M120 120q-3-19 13-17t12 22l-7-13z" fill="#623b30"/></g>
+      <ellipse cx="103" cy="166" rx="42" ry="8" fill="#fff3db"/><path d="M103 173v28m-14 1h28" stroke="#bfa47d" stroke-width="4"/>
+      <path d="M84 150h10v12H84zm31 2h10v12h-10z" fill="#f5e8d6" stroke="#a79077"/>
+      <path class="customer-talk" d="M90 101q13-12 23-3m-19-8 9-1" fill="none" stroke="#62734f" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g class="laptop-guest">
+      <path d="M358 141q3-20 19-20t18 21v32h-39z" fill="#ede0c9"/><circle cx="377" cy="111" r="12" fill="#d4a174"/><path d="M365 112q-3-17 12-16t12 16l-9-8z" fill="#4a2c20"/>
+      <path d="M342 172h96v7h-96z" fill="#d4a05d"/><path d="M350 178v26m80-26v26" stroke="#b28451" stroke-width="5"/>
+      <path d="M359 144h42l4 25h-42z" fill="#7e8884" stroke="#f5e8d6" stroke-width="2"/><path d="M360 170h50" stroke="#4a2c20" stroke-width="3"/>
+      <path class="customer-typing" d="m365 164 10 2m14-2 10 2" stroke="#d4a174" stroke-width="5" stroke-linecap="round"/>
+      <path d="M419 155h10v14h-10z" fill="#fff3db" stroke="#a79077"/>
+    </g>
+    <g class="couple">
+      <path d="M196 175q4-16 16-16t16 16v26h-32z" fill="#bf9b6a"/><circle cx="212" cy="149" r="11" fill="#e9bd90"/><path d="M201 146q0-12 12-12t11 13z" fill="#623b30"/>
+      <path d="M263 174q2-15 15-15t17 17v25h-32z" fill="#80675d"/><circle cx="278" cy="149" r="11" fill="#bd895f"/><path d="M266 150q-4-17 13-16t11 19l-8-12z" fill="#4a2c20"/>
+      <ellipse cx="246" cy="193" rx="37" ry="7" fill="#d4a05d"/><path d="M246 199v20" stroke="#9c714a" stroke-width="4"/>
+      <path d="M226 179h9v11h-9zm29 0h9v11h-9z" fill="#fff3db" stroke="#a79077"/>
+      <path class="customer-heart" d="M245 152c-10-8-13 4 0 10 13-6 10-18 0-10" fill="#b66a66"/>
+    </g>
+  </> : <>
+    <path d="M44 92h119m-119 49h119" stroke="#d4a05d" stroke-width="6"/>
+    <path d="M57 78h17v11H57zm35 0h17v11H92zm37 0h17v11h-17z" fill="#fff3db" stroke="#c6ac89"/>
+    <path d="M64 116h10v22H64zm34 0h10v22H98zm34 0h10v22h-10z" fill="#a27950"/>
+    <text x="326" y="80" font-family="Arial,sans-serif" font-weight="700" font-size="15" letter-spacing="2" fill="#fff3db">AFTER COFFEE</text>
+    {[{ x: 331, shirt: '#f5e8d6', skin: '#d4a174', bun: true }, { x: 422, shirt: '#62734f', skin: '#e9bd90', bun: false }].map(person => <g transform={`translate(${person.x} 0)`}>
+      {person.bun ? <><circle cx="-7" cy="104" r="9" fill="#4a2c20"/><path d="M-13 121q-3-22 14-20t14 21z" fill="#4a2c20"/></> : <path d="M-17 113q-1-18 17-18t18 20l-2 29h-32z" fill="#623b30"/>}
+      <circle cx="0" cy="117" r="12" fill={person.skin}/>
+      <path d={person.bun ? 'M-13 115q1-17 14-13t13 14l-10-7z' : 'M-13 113q-2-18 15-13t12 18l-13-10z'} fill="#4a2c20"/>
+      <path d="M-21 153q1-20 21-20t21 20v43h-42z" fill={person.shirt}/>
+      <path d="m-9 135-2 15H11l-2-15m-23 15h28v44h-28z" fill="#783d2b" stroke="#a16e48" stroke-width="2"/>
+      <g transform="translate(0 165)" fill="#f5e8d6"><path d="m-4 3 4-7 4 7-4-2z"/><path d="M-1-10h2v3h-2zm0 17h2v3h-2zm-9-8h3v2h-3zm17 0h3v2H7z"/></g>
+      <circle cx="-4" cy="117" r="1" fill="#4a2c20"/><circle cx="5" cy="117" r="1" fill="#4a2c20"/><path d="M-2 123q3 2 5-1" stroke="#783d2b" stroke-width="1" fill="none"/>
+      <path class="barista-hand" d="m-18 154-9 27 15 6" stroke={person.skin} stroke-width="6" fill="none" stroke-linecap="round"/>
+    </g>)}
+    <path d="M285 188h193v61H285z" fill="#c49b65" stroke="#9f774a"/><path d="M279 183h205v8H279z" fill="#f5e8d6"/>
+    <path d="M294 191v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52" stroke="#aa8051"/>
+    <rect x="365" y="161" width="82" height="24" rx="2" fill="#f5e8d6" stroke="#b7b5a7"/><text x="405" y="175" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#4a2c20">CREM</text>
+    <g data-counter-pastries>
+      <path d="M294 166h63v19h-63z" fill="#f4f5e9" fill-opacity=".27" stroke="#b4b7ab" stroke-width="1.2"/>
+      <path d="m294 166 5-5h54l4 5z" fill="#e7e9de" fill-opacity=".45" stroke="#9eaaa3"/>
+      <path d="M296 183h59" stroke="#50483b" stroke-width="2"/>
+      <path d="M301 177q7-12 14 0l-4 4h-6z" fill="#c48b42" stroke="#9c6838" stroke-width=".7"/><path d="m306 172-1 7m5-7 2 7" stroke="#f2d28a" stroke-width="1"/>
+      <path d="M323 173h11l3 8h-17z" fill="#aa703c"/><path d="m323 175 10 3m-11 0 12 2" stroke="#5b3d2c" stroke-width="1"/>
+      <path d="M342 175q5-9 10 0l-2 6h-7z" fill="#d6aa5e"/><path d="m346 171-1 7m3-6 1 6" stroke="#f5dc9c" stroke-width="1"/>
+      <path d="m298 168 13 0-13 10m39-10 13 0-9 10" fill="#fffaf0" opacity=".35"/>
+    </g>
+    <g data-counter-grinder>
+      <path d="M451 143h22l-3 17h-16z" fill="#bcc7bd" fill-opacity=".45" stroke="#514c40" stroke-width="1"/>
+      <path d="M450 141h24v4h-24z" fill="#34342d"/>
+      <path d="M454 154h16l-2 7h-12z" fill="#654431"/>
+      <g fill="#9b714e"><ellipse cx="457" cy="154" rx="1.8" ry="1.2"/><ellipse cx="462" cy="156" rx="1.8" ry="1.2"/><ellipse cx="466" cy="153" rx="1.8" ry="1.2"/></g>
+      <rect x="451" y="162" width="22" height="22" rx="3" fill="#35372f"/><path d="M449 184h26" stroke="#4a2c20" stroke-width="2"/>
+      <path d="M450 167h-5v7h5" stroke="#575c50" stroke-width="2" fill="none"/><rect x="458" y="168" width="8" height="8" rx="1" fill="#787a68"/>
+    </g>
+    <rect x="352" y="206" width="60" height="28" rx="2" fill="#f5e8d6"/><text x="382" y="218" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" letter-spacing="1" fill="#783d2b">AFTER</text><text x="382" y="228" text-anchor="middle" font-family="Arial,sans-serif" font-size="5" letter-spacing="2" fill="#783d2b">COFFEE</text>
+  </>}
+  <WalkVisitor stage={stage}/>
+  {stage === 'dining' && <g class="interior-door" data-interior-door>
+    <rect x="17" y="100" width="62" height="154" fill="#d5d8cd" fill-opacity=".55" stroke="#62594d" stroke-width="3"/>
+    <path d="m21 104 31 0-31 65zm5 145 49-74v28l-30 46z" fill="#fffdf5" opacity=".55"/>
+    <path d="M67 180v26m-4-26h4m-4 26h4" stroke="#62594d" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="m44 115-8 13h16z" stroke="#746a5a" fill="none"/><circle cx="44" cy="140" r="12" fill="#f8efda" stroke="#a28c6a"/>
+    <text x="44" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#4b3828">Open</text>
+  </g>}
+</svg>
+<style>
+  .interior-door{opacity:0;pointer-events:none;transform-origin:17px 254px;transform-box:view-box;backface-visibility:hidden}
+  .customer-nod{transform-box:fill-box;transform-origin:bottom center}
+  .barista-hand{transform-box:fill-box;transform-origin:top center}
+  @media(prefers-reduced-motion:no-preference){
+    :global([data-running=true]) .customer-nod{animation:nod 1900ms ease-in-out infinite alternate}
+    :global([data-running=true]) .customer-nod.other{animation-delay:-900ms}
+    :global([data-running=true]) .customer-typing{animation:typing 360ms ease-in-out infinite alternate}
+    :global([data-running=true]) .customer-talk{animation:chat 2400ms ease-in-out infinite alternate}
+    :global([data-running=true]) .customer-heart{animation:chat 1900ms ease-in-out infinite alternate}
+    :global([data-running=true]) .barista-hand{animation:nod 1400ms ease-in-out infinite alternate}
+    :global([data-paused=true]) *{animation-play-state:paused}
+  }
+  @keyframes nod{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+  @keyframes typing{from{transform:translateY(0)}to{transform:translateY(1.5px)}}
+  @keyframes chat{from{opacity:.4}to{opacity:1}}
+</style>

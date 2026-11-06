@@ -1,0 +1,44 @@
+---
+import DrinkArt from './DrinkArt.astro';
+import { drinks } from '../data/menu';
+const initial = drinks.find(drink => drink.id === 'sea-salt-latte')!;
+---
+<div class="hero-drink" data-hero-picker data-current={initial.id}>
+  <button class="hero-drink-trigger" type="button" aria-label="Show next drink" aria-describedby="hero-drink-caption" disabled>
+    <span class="hero-art"><DrinkArt drink={initial} instance="hero"/></span>
+    <span class="hero-drink-label" id="hero-drink-caption"><span data-hero-name>{initial.name}</span><span class="hero-drink-hint enhanced">Next cup <span aria-hidden="true">↻</span></span></span>
+  </button>
+  <p class="sr-only" role="status" aria-live="polite" data-hero-status></p>
+</div>
+<script>
+  const picker = document.querySelector<HTMLElement>('[data-hero-picker]')!;
+  const trigger = picker.querySelector<HTMLButtonElement>('button')!;
+  const art = picker.querySelector<HTMLElement>('.hero-art')!;
+  const choices = [...document.querySelectorAll<HTMLElement>('[data-menu-item]')].filter(item => item.querySelector('.drink-art'));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = choices.findIndex(item => item.id === picker.dataset.current);
+  let animation: Animation | undefined;
+  trigger.disabled = false;
+  trigger.addEventListener('click', event => {
+    const next = (current + 1) % choices.length;
+    const item = choices[next];
+    const source = item.querySelector<SVGSVGElement>('.drink-art');
+    if (!source) return;
+    const illustration = source.cloneNode(true) as SVGSVGElement;
+    // Reuse the menu art, with separate SVG references for the hero instance.
+    illustration.querySelectorAll('*').forEach(element => {
+      [...element.attributes].forEach(attribute => { attribute.value = attribute.value.replaceAll(`menu-${item.id}`, `hero-${item.id}`); });
+    });
+    animation?.cancel();
+    art.replaceChildren(illustration);
+    current = next;
+    const name = item.querySelector('h3')!.textContent!;
+    picker.dataset.current = item.id;
+    picker.querySelector('[data-hero-name]')!.textContent = name;
+    picker.querySelector('[data-hero-status]')!.textContent = `${name}. Drink ${current + 1} of ${choices.length}.`;
+    if (!motion.matches && event.detail > 0) {
+      animation = art.animate([{ opacity: .5, transform: 'translateY(12px) rotate(3deg) scale(.94)' }, { opacity: 1, transform: 'translateY(0) rotate(0deg) scale(1)' }], { duration: 240, easing: 'cubic-bezier(.23,1,.32,1)' });
+    }
+  });
+  motion.addEventListener('change', () => { if (motion.matches) animation?.cancel(); });
+</script>

@@ -1,0 +1,66 @@
+---
+import photos from '../data/place-photos.json';
+import PhotoViewer from './PhotoViewer.astro';
+---
+<div class="place-gallery" data-place-gallery>
+  <button class="photo-frame place-gallery-trigger" data-place-zoom data-photo-depth type="button" aria-label="Enlarge café photo" aria-haspopup="dialog" aria-controls="place-viewer" aria-describedby="place-gallery-status" disabled>
+    <span class="photo-depth-plane">
+    {photos.map((photo, index) => <img class="place-photo" src={photo.original ? photo.src : `${photo.src}-640.webp`} srcset={photo.original ? undefined : `${photo.src}-640.webp 640w, ${photo.src}-1280.webp 1280w`} sizes="(max-width: 700px) 90vw, 48vw" width={photo.width} height={photo.height} alt={photo.alt} hidden={index !== 0} fetchpriority={index === 0 ? 'high' : 'auto'} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" style={`object-position:${photo.original ? '18% center' : '50% 62%'}`}/>)}
+    <span class="photo-depth-glint" aria-hidden="true"></span></span>
+  </button>
+  <button class="place-gallery-label enhanced" data-place-next type="button" aria-label="Show next café photo" disabled><span>Our place</span><span><span data-place-count>01</span> / {String(photos.length).padStart(2, '0')} <span aria-hidden="true">↻</span></span></button>
+  <p class="sr-only" id="place-gallery-status" role="status" aria-live="polite" aria-atomic="true">Photo 1 of {photos.length}. {photos[0].alt}.</p>
+  <PhotoViewer id="place-viewer" label="After Coffee café enlarged photo" title="Our place" closeLabel="Close enlarged café photo" photos={photos.map(photo => ({ src: photo.original ? photo.src : `${photo.src}-1280.webp`, alt: photo.alt }))}/>
+</div>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-place-gallery]')!;
+  const button = gallery.querySelector<HTMLButtonElement>('[data-place-zoom]')!;
+  const nextButton = gallery.querySelector<HTMLButtonElement>('[data-place-next]')!;
+  const photos = [...gallery.querySelectorAll<HTMLImageElement>('.place-photo')];
+  const viewer = gallery.querySelector<HTMLDialogElement>('[data-photo-viewer]')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let requested = 0;
+  let animation: Animation | undefined;
+  button.disabled = false;
+  nextButton.disabled = false;
+  button.addEventListener('click', () => {
+    viewer.dispatchEvent(new CustomEvent('photo:open', { detail: current }));
+  });
+  nextButton.addEventListener('click', async event => {
+    requested = (requested + 1) % photos.length;
+    const next = requested;
+    photos[next].loading = 'eager';
+    try { await photos[next].decode(); }
+    catch {
+      if (next === requested) {
+        requested = current;
+        gallery.querySelector('[role=status]')!.textContent = 'This photo could not load. Tap to try again.';
+      }
+      return;
+    }
+    if (next !== requested) return;
+    animation?.cancel();
+    current = next;
+    photos.forEach((photo, index) => photo.hidden = index !== current);
+    button.dispatchEvent(new Event('photochange'));
+    gallery.querySelector('[data-place-count]')!.textContent = String(current + 1).padStart(2, '0');
+    gallery.querySelector('[role=status]')!.textContent = `Photo ${current + 1} of ${photos.length}. ${photos[current].alt}.`;
+    if (!motion.matches && event.detail > 0) animation = photos[current].animate([{ opacity: .35, transform: 'translateX(12px) scale(1.025)' }, { opacity: 1, transform: 'translateX(0) scale(1)' }], { duration: 280, easing: 'cubic-bezier(.23,1,.32,1)' });
+  });
+  motion.addEventListener('change', () => { if (motion.matches) animation?.cancel(); });
+</script>
+
+<style>
+  .place-gallery { position: relative; }
+  .place-gallery-trigger { position: relative; display: block; width: 100%; padding: 0; text-align: left; }
+  .place-gallery-trigger { cursor: zoom-in; }
+  .place-gallery-trigger:disabled { opacity: 1; cursor: default; }
+  .place-photo { position: absolute; inset: 0; }
+  .place-gallery-label { position: absolute; left: 16px; top: 16px; z-index: 1; align-items: center; gap: 18px; min-height:44px; padding: 10px 13px; background: var(--ui-active); color: var(--paper); border-radius: 24px; font-size: 11px; line-height: 1.4; letter-spacing: .02em; }
+  .place-gallery-label>span:last-child { font-variant-numeric: tabular-nums; }
+  .place-gallery-label>span:last-child>span:last-child { margin-left: 8px; font-size: 16px; }
+  .place-gallery-trigger:focus-visible { outline-color: var(--ink); outline-offset: 6px; }
+  @media(max-width:700px){.place-gallery-label{left:10px;top:10px;padding:7px 10px;gap:12px}}
+</style>

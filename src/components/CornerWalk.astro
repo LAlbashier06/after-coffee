@@ -1,0 +1,168 @@
+---
+import WalkOutside from './WalkOutside.astro';
+import WalkInterior from './WalkInterior.astro';
+---
+<figure class="corner-walk" data-corner-walk data-visitor="boy" data-cup="false" data-order="" data-direction="right" data-walk-state="idle" data-paused="true" data-round="0">
+  <figcaption class="journey-controls">
+    <button type="button" data-walk-toggle aria-label="Start the walk to After Coffee" aria-pressed="false" disabled>Take a little walk <span data-walk-icon aria-hidden="true">▷</span></button>
+    <button class="walk-reset" type="button" data-walk-replay aria-label="Reset the walk to the beginning" disabled><span aria-hidden="true">↺</span></button>
+  </figcaption>
+  <p class="journey-status" data-walk-status role="status" aria-live="polite" aria-atomic="true">A little visit, from the door to your takeaway.</p>
+  <ol class="journey-scenes">
+    <li class="journey-panel" data-journey-panel="outside" aria-current="step"><div class="scene-heading"><span>01</span><span>At the door.</span></div><button class="walk-artwork" data-walk-switch type="button" aria-label="Switch between boy and girl" disabled><WalkOutside /></button></li>
+    <li class="journey-panel" data-journey-panel="dining"><div class="scene-heading"><span>02</span><span>A little company.</span></div><button class="walk-artwork" data-walk-switch type="button" aria-label="Switch between boy and girl" disabled><WalkInterior stage="dining" /></button></li>
+    <li class="journey-panel" data-journey-panel="counter"><div class="scene-heading"><span>03</span><span>At the counter.</span></div><button class="walk-artwork" data-walk-switch type="button" aria-label="Switch between boy and girl" disabled><WalkInterior stage="counter" /></button>
+      <div class="order-choices" data-order-choices hidden><p>Pick a treat for our little visitor.</p><div role="group" aria-label="Choose the visitor’s takeaway"><button type="button" data-walk-order="drinks">After drinks</button><button type="button" data-walk-order="pasta">Pasta</button><button type="button" data-walk-order="pastry">Pastry</button></div></div>
+    </li>
+  </ol>
+</figure>
+<script>
+  type Stage = 'outside' | 'dining' | 'counter';
+  type Order = 'drinks' | 'pasta' | 'pastry';
+  const scene = document.querySelector<HTMLElement>('[data-corner-walk]')!;
+  const walkers = Object.fromEntries([...scene.querySelectorAll<SVGGElement>('[data-walker]')].map(walker => [walker.dataset.walker!, walker]));
+  const panels = [...scene.querySelectorAll<HTMLElement>('[data-journey-panel]')];
+  const replay = scene.querySelector<HTMLButtonElement>('[data-walk-replay]')!;
+  const toggle = scene.querySelector<HTMLButtonElement>('[data-walk-toggle]')!;
+  const icon = toggle.querySelector<HTMLElement>('[data-walk-icon]')!;
+  const status = scene.querySelector<HTMLElement>('[data-walk-status]')!;
+  const choices = scene.querySelector<HTMLElement>('[data-order-choices]')!;
+  const orders = [...scene.querySelectorAll<HTMLButtonElement>('[data-walk-order]')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const descriptions: Record<string, string> = {
+    idle: 'A little visit, from the door to your takeaway.',
+    arrival: '1 / 5 · A little walk to After.',
+    dining: '2 / 5 · Through the tables and conversations.',
+    'counter-in': '3 / 5 · Hello at the counter.',
+    'awaiting-order': '3 / 5 · Choose a takeaway at the counter below.',
+    pickup: '3 / 5 · Your little takeaway is being prepared.',
+    'counter-out': '4 / 5 · A treat to take with you.',
+    'return-dining': '4 / 5 · Back through the café.',
+    exit: '5 / 5 · See you around the corner.',
+    'loop-rest': '5 / 5 · Another little visit awaits.',
+    complete: 'A little visit, a little something to take home.',
+  };
+  let walk: Animation | undefined;
+  let accents: Animation[] = [];
+  let running = false, run = 0;
+  let choose: ((order: Order | null) => void) | undefined;
+  const updatePlayback = () => {
+    const paused = !running || scene.dataset.visible === 'false';
+    scene.dataset.paused = String(paused); scene.dataset.running = String(!paused);
+    if (walk) { if (paused) walk.pause(); else walk.play(); }
+    accents.forEach(animation => paused ? animation.pause() : animation.play());
+    toggle.disabled = scene.dataset.walkState === 'awaiting-order';
+    toggle.setAttribute('aria-pressed', String(running));
+    toggle.setAttribute('aria-label', `${scene.dataset.walkState === 'idle' || scene.dataset.walkState === 'complete' ? 'Start' : running ? 'Pause' : 'Resume'} the walk to After Coffee`);
+    icon.textContent = running ? 'Ⅱ' : '▷';
+  };
+  const setPhase = (stage: Stage, phase: string) => {
+    scene.dataset.walkState = phase; status.textContent = descriptions[phase];
+    Object.entries(walkers).forEach(([name, walker]) => walker.toggleAttribute('hidden', name !== stage));
+    panels.forEach(panel => { if (panel.dataset.journeyPanel === stage) panel.setAttribute('aria-current', 'step'); else panel.removeAttribute('aria-current'); });
+  };
+  const reset = () => {
+    run++; walk?.cancel(); walk = undefined; accents.forEach(animation => animation.cancel()); accents = []; choose?.(null); choose = undefined; running = false;
+    scene.dataset.walking = 'false'; scene.dataset.round = '0'; scene.dataset.order = '';
+    scene.dataset.cup = 'false'; scene.dataset.direction = 'right'; choices.hidden = true;
+    Object.values(walkers).forEach(walker => { walker.style.transform = 'translateX(0)'; walker.style.opacity = '1'; });
+    setPhase('outside', 'idle'); updatePlayback();
+  };
+  const travel = async (version: number, stage: Stage, phase: string, from: number, to: number, duration: number) => {
+    if (version !== run) return false;
+    setPhase(stage, phase); scene.dataset.walking = String(from !== to);
+    if (from !== to) scene.dataset.direction = to < from ? 'left' : 'right';
+    const walker = walkers[stage];
+    if (reduced.matches) { walker.style.transform = `translateX(${to}px)`; return true; }
+    const frames: Keyframe[] = [{ transform: `translateX(${from}px)`, opacity: 1 }, { transform: `translateX(${to}px)`, opacity: 1 }];
+    const detail = (selector: string, keyframes: Keyframe[]) => {
+      const element = scene.querySelector<SVGElement>(selector);
+      if (element) accents.push(element.animate(keyframes, { duration, easing: 'linear', fill: 'both' }));
+    };
+    const shut = 'perspective(420px) rotateY(0deg)', open = 'perspective(420px) rotateY(-72deg)';
+    if (phase === 'arrival') {
+      frames.splice(0, frames.length, { transform: 'translateX(0)', opacity: 1 }, { transform: 'translateX(244px)', opacity: 1, offset: .7 }, { transform: 'translateX(244px)', opacity: 1, offset: .84 }, { transform: 'translateX(268px) scale(.86)', opacity: 0 });
+      detail('[data-outside-door]', [{ transform: shut }, { transform: shut, offset: .72, easing: 'cubic-bezier(.23,1,.32,1)' }, { transform: open, offset: .87 }, { transform: open }]);
+      detail('[data-door-hand=outside]', [{ transform: 'translateX(0)' }, { transform: 'translateX(0)', offset: .69 }, { transform: 'translateX(18px) rotate(8deg)', offset: .76 }, { transform: 'translateX(18px) rotate(8deg)', offset: .85 }, { transform: 'translateX(0)' }]);
+    } else if (phase === 'dining') {
+      frames.splice(0, frames.length, { transform: 'translateX(-20px)', opacity: 0 }, { transform: 'translateX(20px)', opacity: 1, offset: .12 }, { transform: `translateX(${to}px)`, opacity: 1 });
+      detail('[data-outside-door]', [{ transform: open, easing: 'cubic-bezier(.23,1,.32,1)' }, { transform: shut, offset: .15 }, { transform: shut }]);
+      detail('[data-interior-door]', [{ transform: open, opacity: .85, easing: 'cubic-bezier(.23,1,.32,1)' }, { transform: shut, opacity: 0, offset: .18 }, { transform: shut, opacity: 0 }]);
+    } else if (phase === 'return-dining') {
+      frames.splice(0, frames.length, { transform: `translateX(${from}px)`, opacity: 1 }, { transform: 'translateX(10px)', opacity: 1, offset: .86 }, { transform: 'translateX(-20px)', opacity: 0 });
+      detail('[data-interior-door]', [{ transform: shut, opacity: 0 }, { transform: shut, opacity: 0, offset: .79 }, { transform: shut, opacity: .8, offset: .84, easing: 'cubic-bezier(.23,1,.32,1)' }, { transform: open, opacity: .5 }]);
+    } else if (phase === 'exit') {
+      frames.splice(0, frames.length, { transform: 'translateX(268px) scale(.86)', opacity: 0 }, { transform: 'translateX(268px) scale(.86)', opacity: 0, offset: .12 }, { transform: 'translateX(244px)', opacity: 1, offset: .28 }, { transform: 'translateX(0)', opacity: 1 });
+      detail('[data-outside-door]', [{ transform: shut, easing: 'cubic-bezier(.23,1,.32,1)' }, { transform: open, offset: .14 }, { transform: open, offset: .3, easing: 'cubic-bezier(.23,1,.32,1)' }, { transform: shut, offset: .52 }, { transform: shut }]);
+      detail('[data-interior-door]', [{ transform: open, opacity: .5 }, { transform: shut, opacity: 0, offset: .2 }, { transform: shut, opacity: 0 }]);
+    }
+    walk = walker.animate(frames, { duration, easing: 'linear', fill: 'both' });
+    updatePlayback();
+    try { await walk.finished; } catch { return false; }
+    if (version !== run) return false;
+    walker.style.transform = `translateX(${to}px)`; walk.cancel(); walk = undefined;
+    accents.forEach(animation => animation.cancel()); accents = [];
+    return true;
+  };
+  const play = async () => {
+    reset(); const version = run; running = true;
+    while (version === run) {
+      scene.dataset.round = String(Number(scene.dataset.round) + 1);
+      scene.dataset.order = ''; scene.dataset.cup = 'false';
+      if (!await travel(version, 'outside', 'arrival', 0, 260, 3500)) return;
+      if (!await travel(version, 'dining', 'dining', 0, 350, 4200)) return;
+      if (!await travel(version, 'counter', 'counter-in', 0, 180, 2400)) return;
+      setPhase('counter', 'awaiting-order'); scene.dataset.walking = 'false'; running = false;
+      choices.hidden = false; updatePlayback();
+      const order = await new Promise<Order | null>(resolve => choose = resolve);
+      if (!order || version !== run) return;
+      scene.dataset.order = order; running = true;
+      if (!await travel(version, 'counter', 'pickup', 180, 180, 900)) return;
+      scene.dataset.cup = 'true';
+      if (!await travel(version, 'counter', 'counter-out', 180, 0, 2400)) return;
+      if (!await travel(version, 'dining', 'return-dining', 350, 0, 4200)) return;
+      if (!await travel(version, 'outside', 'exit', 260, 0, 3500)) return;
+      if (reduced.matches) { running = false; scene.dataset.walking = 'false'; setPhase('outside', 'complete'); updatePlayback(); return; }
+      if (!await travel(version, 'outside', 'loop-rest', 0, 0, 700)) return;
+    }
+  };
+  replay.disabled = false; toggle.disabled = false;
+  toggle.addEventListener('click', () => {
+    if (scene.dataset.walkState === 'awaiting-order') return;
+    if (scene.dataset.walkState === 'idle' || scene.dataset.walkState === 'complete') play();
+    else { running = !running; updatePlayback(); }
+  });
+  replay.addEventListener('click', reset);
+  scene.querySelectorAll<HTMLButtonElement>('[data-walk-switch]').forEach(artwork => {
+    artwork.disabled = false;
+    artwork.addEventListener('click', () => { scene.dataset.visitor = scene.dataset.visitor === 'boy' ? 'girl' : 'boy'; });
+  });
+  orders.forEach(button => button.addEventListener('click', () => {
+    if (!choose || scene.dataset.walkState !== 'awaiting-order') return;
+    const resolve = choose; choose = undefined; choices.hidden = true;
+    resolve(button.dataset.walkOrder as Order);
+  }));
+  new IntersectionObserver(([entry]) => { scene.dataset.visible = String(entry.isIntersecting); updatePlayback(); }, { threshold: .12 }).observe(scene);
+  reduced.addEventListener('change', () => { if (reduced.matches) reset(); });
+</script>
+<style>
+.corner-walk{width:100%;max-width:500px;margin-top:28px;color:var(--ink)}
+.journey-controls{display:flex;align-items:center;gap:12px;padding:8px 0;position:sticky;top:8px;z-index:2;background:var(--site-band-9)}
+.journey-controls button{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 0;background:transparent;font-size:12px;border-bottom:1px solid #783d2b45;-webkit-tap-highlight-color:transparent}
+.journey-controls button:disabled{cursor:default;opacity:.55}.journey-controls button>span{font-size:17px}
+.journey-controls .walk-reset{justify-content:center;width:44px;padding:8px;border:1px solid #783d2b45;border-radius:50%}
+.journey-status{font-size:12px;line-height:1.6;min-height:40px;padding:8px 0 12px;max-width:36ch}
+.journey-scenes{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.journey-panel{min-width:0;border:1px solid #783d2b38;border-radius:12px;padding:12px 8px 4px;background:#fff3db0a}
+.journey-panel[aria-current=step]{border-color:#783d2b99;background:#fff3db1a}
+.scene-heading{display:flex;align-items:center;gap:10px;padding-inline:8px;font:400 19px/1.3 var(--serif)}
+.scene-heading>span:first-child{display:grid;place-items:center;width:25px;height:25px;border:1px solid #783d2b45;border-radius:50%;font:11px var(--sans)}
+.walk-artwork{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;-webkit-tap-highlight-color:transparent}
+.journey-controls button:active{background:#783d2b12}
+.walk-artwork :global(svg){display:block;width:100%;height:auto;overflow:visible}
+.order-choices{padding:8px 8px 12px}.order-choices p{font-size:12px;line-height:1.6;margin-bottom:8px}
+.order-choices>div{display:flex;flex-wrap:wrap;gap:7px}.order-choices button{min-height:44px;padding:9px 13px;border:1px solid #783d2b80;border-radius:24px;background:var(--ui-surface);color:var(--ui-ink);font-size:12px}
+.order-choices button:active{background:var(--ui-active);color:var(--paper)}
+@media(hover:hover) and (pointer:fine){.order-choices button:hover{background:var(--ui-active);color:var(--paper)}}
+@media(max-width:700px){.journey-scenes{gap:12px}.scene-heading{font-size:18px}.journey-status{font-size:11px}}
+</style>

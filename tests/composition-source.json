@@ -1,0 +1,148 @@
+{
+  "americano": [
+    "Espresso",
+    "Water"
+  ],
+  "cappuccino": [
+    "Espresso",
+    "Milk",
+    "Thick layer of foam"
+  ],
+  "classic-latte": [
+    "Espresso",
+    "Milk"
+  ],
+  "hazelnut-latte": [
+    "Espresso",
+    "Milk",
+    "Nutty syrup"
+  ],
+  "vanilla-latte": [
+    "Espresso",
+    "Milk",
+    "Vanilla syrup"
+  ],
+  "caramel-macchiato": [
+    "Espresso",
+    "Milk",
+    "Syrup",
+    "Caramel sauce"
+  ],
+  "white-chocolate-mocha": [
+    "Espresso",
+    "Milk",
+    "White chocolate"
+  ],
+  "dark-mocha": [
+    "Espresso",
+    "Milk",
+    "Chocolate sauce",
+    "Whip cream with chocolate drizzle"
+  ],
+  "salted-caramel": [
+    "Espresso",
+    "Milk",
+    "Syrup",
+    "Salted caramel sauce"
+  ],
+  "kafe-ichigo": [
+    "Espresso",
+    "Milk",
+    "Strawberry foam"
+  ],
+  "pan-de-latte": [
+    "Espresso",
+    "Milk",
+    "Peanut butter foam"
+  ],
+  "coconut-latte": [
+    "Espresso",
+    "Coconut milk",
+    "Roasted coconut topping"
+  ],
+  "bis-coffee": [
+    "Espresso",
+    "Milk",
+    "Biscoff",
+    "Sweet foam",
+    "Crumbs"
+  ],
+  "after-con-leche": [
+    "Espresso",
+    "Milk",
+    "Condense",
+    "After special ingredients"
+  ],
+  "sea-salt-latte": [
+    "Espresso",
+    "Milk",
+    "Sea salt creamy foam"
+  ],
+  "cirro-cloud-americano": [
+    "Espresso",
+    "Water",
+    "Sweet foam"
+  ],
+  "burnt-creme-latte": [
+    "Espresso",
+    "Milk",
+    "Syrup",
+    "Burnt cream foam"
+  ],
+  "morning-crunch-latte": [
+    "Espresso",
+    "Milk",
+    "Cream foam",
+    "Cereal"
+  ],
+  "pink-latte": [
+    "Strawberry puree",
+    "Milk",
+    "Syrup"
+  ],
+  "matcha-latte": [
+    "Premium matcha",
+    "Milk"
+  ],
+  "chocolat": [
+    "Chocolate",
+    "Milk",
+    "Whip cream"
+  ],
+  "bubblegum-latte": [
+    "Bubblegum flavor",
+    "Milk"
+  ],
+  "midnight-butterfly-pea-tea-ade": [
+    "Butterfly pea tea",
+    "Soda",
+    "Citrus"
+  ],
+  "golden-dust-tea": [
+    "Lychee",
+    "Black tea",
+    "Nata"
+  ],
+  "little-mary-burst-tea": [
+    "Passion fruit",
+    "Black tea",
+    "Puree"
+  ],
+  "ichigo-matcha": [
+    "Matcha",
+    "Strawberry foam"
+  ],
+  "choco-ichigo": [
+    "Strawberry milk",
+    "Chocolate foam"
+  ],
+  "purple-purr": [
+    "Ube",
+    "Milk",
+    "Cream foam"
+  ],
+  "hojicha": [
+    "Roasted matcha",
+    "Milk"
+  ]
+}

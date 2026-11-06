@@ -1,0 +1,147 @@
+---
+interface Props { fullPage?: boolean }
+const { fullPage = false } = Astro.props;
+const Heading = fullPage ? 'h2' : 'h3';
+const google = 'https://www.google.com/search?q=after+coffee+tondo#lrd=0x3397b5dc4742ce11:0x6794c42b2a3b922a,1,,,,';
+const suggestions = 'https://mail.google.com/mail/?view=cm&fs=1&to=aftercph%40gmail.com&su=A%20suggestion%20for%20After%20Coffee&body=Hi%20After%20Coffee%2C%0A%0AI%20have%20a%20suggestion%20about%20my%20visit%3A%0A%0A';
+---
+<div class:list={['guest-voices', { 'notes-page': fullPage } ]}>
+  {!fullPage && <section class="google-review" aria-labelledby="google-review-title">
+    <svg class="review-star" viewBox="0 0 48 48" aria-hidden="true"><path d="m24 6 5.5 11.5L42 19.3l-9 8.9 2.1 12.5L24 34.8l-11.1 5.9L15 28.2l-9-8.9 12.5-1.8z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M24 13v7m-8 3 6 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <div><h3 id="google-review-title">Your visit, on Google.</h3><p>Read the reviews or leave a few words of your own.</p><a class="voice-link" href={google} target="_blank" rel="noopener noreferrer">Visit Google reviews <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg><span class="sr-only"> (opens a new tab)</span></a></div>
+  </section>}
+  <section class="guestbook" aria-labelledby="guestbook-title" data-guestbook data-full-page={String(fullPage)} data-page-size={fullPage ? 12 : 4}>
+    <div class="board-heading"><Heading id="guestbook-title">A note from your table.</Heading><button type="button" class="board-refresh" data-notes-refresh aria-label="Refresh guest notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8a8 8 0 1 0 1 7M19 3v6h-6"/></svg></button></div>
+    <p>Tell us about your cup, your food, or your time at After.</p>
+    <p class="board-mode" data-board-mode>Your note will be visible to other visitors.</p>
+    <details class="note-editor"><summary>Leave a note <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12 4 4L8 20H4zm10-10 4 4"/></svg></summary>
+      <form data-note-form>
+        <fieldset class="avatar-picker"><legend>Choose your avatar</legend>
+          <label><input type="radio" name="avatar" value="male" required checked/><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#note-avatar-male"/></svg><span>Male</span></label>
+          <label><input type="radio" name="avatar" value="female" required/><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#note-avatar-female"/></svg><span>Female</span></label>
+        </fieldset>
+        <div class="note-fields"><label><span class="field-title">Your name <small>(optional)</small></span><input name="name" maxlength="40" autocomplete="given-name" placeholder="Or leave it anonymous"/></label><label><span class="field-title">Where you’re from <small>(optional)</small></span><input name="location" maxlength="60" autocomplete="address-level2" placeholder="e.g. Tondo, Manila"/></label></div>
+        <label>A little about<select name="topic"><option value="visit">My visit</option><option value="drinks">The drinks</option><option value="pasta">Pasta</option><option value="pastries">Pastries</option></select></label>
+        <label>Your note<textarea name="message" required minlength="5" maxlength="600" rows="4" placeholder="Share your experience with us."></textarea></label>
+        <label class="note-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"/></label>
+        <button class="post-note" type="submit" disabled>Pin your note <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3 12 12-6 1-4 5-2-6-6-2 6-4z"/></svg></button>
+      </form>
+    </details>
+    <p class="board-status" data-notes-status role="status" aria-live="polite">Loading guest notes…</p>
+    <div class="note-board" data-note-board></div>
+    {fullPage ? <nav class="notes-pagination" aria-label="Guest notes pages"><button type="button" data-notes-previous disabled>Previous</button><span data-notes-page>Page 1</span><button type="button" data-notes-next disabled>Next</button></nav> : <a class="voice-link all-notes-link" href="/guest-notes/">Read all guest notes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>}
+    <template data-note-template><article class="guest-note"><div class="note-person"><svg viewBox="0 0 40 40" aria-hidden="true"><use/></svg><div><strong data-note-name></strong><span data-note-location></span></div></div><p data-note-message></p><div class="note-footer"><span data-note-topic></span><time></time></div></article></template>
+    <svg class="avatar-definitions" aria-hidden="true" width="0" height="0"><defs>
+      <symbol id="note-avatar-male" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#f3e9d7"/><path d="M6 39v-7q2-9 14-9t14 9v7" fill="#76634b"/><circle cx="20" cy="17" r="9" fill="#d8ad84"/><path d="M11 17q-1-12 9-12 12 0 10 13l-10-8-9 7z" fill="#4a3328"/><circle cx="17" cy="18" r=".8" fill="#3c2b23"/><circle cx="23" cy="18" r=".8" fill="#3c2b23"/><path d="M17 22q3 2 6-1" fill="none" stroke="#805a42" stroke-linecap="round"/><path d="m16 27 4 5 4-5" fill="#fffaf0"/></symbol>
+      <symbol id="note-avatar-female" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#f3e9d7"/><path d="M9 16Q7 3 21 4q13 1 10 17l-1 10H10z" fill="#4a3328"/><path d="M6 39v-7q2-9 14-9t14 9v7" fill="#b0835e"/><circle cx="20" cy="17" r="9" fill="#d8ad84"/><path d="M11 17q-1-12 10-12 10 1 9 14-8-1-11-10l-8 8z" fill="#4a3328"/><circle cx="17" cy="18" r=".8" fill="#3c2b23"/><circle cx="23" cy="18" r=".8" fill="#3c2b23"/><path d="M17 22q3 2 6-1" fill="none" stroke="#805a42" stroke-linecap="round"/><path d="m16 27 4 5 4-5" fill="#fffaf0"/></symbol>
+    </defs></svg>
+  </section>
+  {!fullPage && <section class="suggestion-box" aria-labelledby="suggestion-title"><h3 id="suggestion-title">A thought for next time?</h3><p>Suggestions, ideas, or something we could do better—we’d like to hear it.</p><a class="voice-link" href={suggestions} target="_blank" rel="noopener noreferrer">Write to After Coffee <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg><span class="sr-only"> (opens a Gmail draft)</span></a></section>}
+</div>
+<script>
+  const book = document.querySelector<HTMLElement>('[data-guestbook]')!;
+  const form = book.querySelector<HTMLFormElement>('[data-note-form]')!;
+  const board = book.querySelector<HTMLElement>('[data-note-board]')!;
+  const status = book.querySelector<HTMLElement>('[data-notes-status]')!;
+  const template = book.querySelector<HTMLTemplateElement>('[data-note-template]')!;
+  const fullPage = book.dataset.fullPage === 'true';
+  const pageSize = Number(book.dataset.pageSize);
+  const previous = book.querySelector<HTMLButtonElement>('[data-notes-previous]');
+  const next = book.querySelector<HTMLButtonElement>('[data-notes-next]');
+  const cursors = ['']; let pageIndex = 0, nextCursor: string | null = null, readVersion = 0;
+  const topics: Record<string, string> = { visit: 'A visit to After', drinks: 'The drinks', pasta: 'Pasta', pastries: 'Pastries' };
+  type Note = { id: string; avatar: string; name: string; location: string; message: string; topic: string; createdAt: string };
+  let notes: Note[] = [];
+  const render = () => {
+    board.replaceChildren();
+    notes.slice(0, pageSize).forEach(note => {
+      const fragment = template.content.cloneNode(true) as DocumentFragment;
+      fragment.querySelector('use')!.setAttribute('href', note.avatar === 'female' ? '#note-avatar-female' : '#note-avatar-male');
+      fragment.querySelector('[data-note-name]')!.textContent = note.name;
+      fragment.querySelector('[data-note-location]')!.textContent = note.location ? `From ${note.location}` : '';
+      fragment.querySelector('[data-note-message]')!.textContent = note.message;
+      fragment.querySelector('[data-note-topic]')!.textContent = topics[note.topic] || topics.visit;
+      const time = fragment.querySelector('time')!, date = new Date(note.createdAt);
+      if (!Number.isNaN(date.getTime())) { time.dateTime = date.toISOString(); time.textContent = new Intl.DateTimeFormat('en-PH', { month: 'short', day: 'numeric', timeZone: 'Asia/Manila' }).format(date); }
+      board.append(fragment);
+    });
+
+  };
+  const load = async (before = '', targetPage = 0) => {
+    const version = ++readVersion;
+    try {
+      const response = await fetch(`/api/guestbook?limit=${pageSize}${before ? `&before=${encodeURIComponent(before)}` : ''}`, { cache: 'no-store' });
+      if (!response.ok) throw new Error();
+      const data = await response.json(); if (!Array.isArray(data.notes)) throw new Error();
+      if (version !== readVersion) return;
+      notes = data.notes; pageIndex = targetPage; cursors[pageIndex] = before; nextCursor = data.nextCursor || null; render();
+      if (previous && next) { previous.disabled = pageIndex === 0; next.disabled = !nextCursor; book.querySelector('[data-notes-page]')!.textContent = `Page ${pageIndex + 1}`; }
+      const total = data.total ?? data.notes.length;
+      book.querySelector('[data-board-mode]')!.textContent = data.mode === 'preview' ? 'Local preview: notes are shared across preview windows, but are not on the live website yet.' : 'Your note will be visible to other visitors.';
+      status.textContent = total ? `${total} guest ${total === 1 ? 'note' : 'notes'}${!fullPage ? ` · ${Math.min(total, pageSize)} most recent` : ''}` : 'No notes yet. Yours could be the first.';
+    } catch { status.textContent = 'Guest notes are unavailable right now. Refresh to try again.'; }
+  };
+  form.addEventListener('submit', async event => {
+    event.preventDefault(); if (!form.reportValidity()) return;
+    const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+    submit.disabled = true; status.textContent = 'Pinning your note…';
+    try {
+      const response = await fetch('/api/guestbook', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+      if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('Guest notes are unavailable right now. Your text is still here; please try again.');
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Your note could not be saved. Please try again.');
+      form.reset(); book.querySelector<HTMLDetailsElement>('details')!.open = false;
+      await load(); status.textContent = 'Your note is pinned. Thank you for sharing.';
+    } catch (error) { status.textContent = error instanceof Error ? error.message : 'Your note could not be saved. Please try again.'; }
+    finally { submit.disabled = false; }
+  });
+  book.querySelector('[data-notes-refresh]')!.addEventListener('click', () => load());
+  form.querySelector<HTMLButtonElement>('[type=submit]')!.disabled = false;
+  previous?.addEventListener('click', () => { if (pageIndex > 0) load(cursors[pageIndex - 1], pageIndex - 1); });
+  next?.addEventListener('click', () => { if (nextCursor) load(nextCursor, pageIndex + 1); });
+  new IntersectionObserver(([entry]) => { book.dataset.inView = String(entry.isIntersecting); if (entry.isIntersecting && !fullPage) load(); }, { rootMargin: '800px 0px' }).observe(book);
+  if (fullPage) load();
+</script>
+<style>
+.guest-voices{margin-top:18px;border-top:1px solid var(--ui-line)}
+.guest-voices section{padding:28px 0;border-bottom:1px solid var(--ui-line)}
+.guest-voices :is(h2,h3){font:400 clamp(27px,2.5vw,36px)/1.12 var(--serif);letter-spacing:-.025em;margin-bottom:12px}
+.guest-voices p{font-size:14px;line-height:1.75;color:var(--muted);max-width:48ch}
+.google-review{display:grid;grid-template-columns:42px minmax(0,1fr);gap:20px}.review-star{width:42px;height:42px;color:var(--accent)}
+.voice-link{display:inline-flex;align-items:center;gap:18px;min-height:44px;margin-top:12px;font-size:14px;font-weight:600;color:var(--ui-active)}
+.voice-link svg,.board-refresh svg,summary svg,.post-note svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.board-heading{display:flex;justify-content:space-between;gap:12px;align-items:center}.board-heading :is(h2,h3){margin-bottom:8px}
+.board-refresh{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;border:1px solid var(--ui-line);border-radius:50%;background:transparent}
+.guestbook .board-mode{font-size:12px;margin-top:8px}
+.note-editor{margin-top:20px}.note-editor summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;padding:11px 16px;width:fit-content;list-style:none;border-radius:24px;background:var(--ui-active);color:var(--paper);font-size:13px;cursor:pointer}
+.note-editor summary::-webkit-details-marker{display:none}.note-editor form{display:grid;gap:16px;padding-top:24px}
+.note-editor label{display:grid;gap:7px;font-size:13px;min-width:0}.note-editor label>span{font-size:11px;color:var(--muted)}
+.note-editor .field-title{font-size:13px;color:var(--ink)}.field-title small{font-size:11px;color:var(--muted)}
+.note-editor :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+.note-editor :is(input:not([type=radio]),select,textarea){width:100%;min-height:44px;padding:11px 12px;border:1px solid var(--ui-line);border-radius:8px;background:var(--paper);color:var(--ink);font:16px var(--sans)}
+.note-editor textarea{resize:vertical;line-height:1.6}.note-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.avatar-picker{border:0;padding:0;margin:0;display:flex;gap:10px}.avatar-picker legend{font-size:13px;margin-bottom:10px}.avatar-picker label{position:relative;display:flex;align-items:center;gap:9px;min-height:52px;padding:6px 12px;border:1px solid var(--ui-line);border-radius:9px;background:var(--paper)}
+.avatar-picker label:has(input:checked){border-color:var(--ui-active);background:var(--ui-surface-alt)}.avatar-picker input{accent-color:var(--ui-active)}.avatar-picker svg{width:34px;height:34px}.avatar-picker label>span{font-size:13px;color:var(--ink)}
+.note-editor .note-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.post-note{display:inline-flex;justify-content:center;align-items:center;gap:14px;min-height:44px;width:fit-content;padding:12px 18px;border-radius:24px;background:var(--ui-active);color:var(--paper);font-size:14px}
+.guestbook .board-status{font-size:12px;margin:18px 0 12px}.note-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;padding:6px 4px 10px;scrollbar-color:var(--ui-active) var(--ui-surface-alt);scrollbar-width:thin}
+.note-board:empty{display:none}.avatar-definitions{position:absolute;overflow:hidden}.earlier-notes{min-height:44px;padding:10px 0;background:transparent;font-size:13px}
+.guestbook :global(.guest-note){position:relative;display:flex;flex-direction:column;min-width:0;padding:18px 14px;border-radius:10px;background:var(--paper);border:1px solid var(--ui-line)}
+.guestbook :global(.note-person){display:flex;align-items:center;gap:9px}.guestbook :global(.note-person>svg){width:36px;height:36px;flex-shrink:0}.guestbook :global(.note-person strong){display:block;font-size:13px;font-weight:600;overflow-wrap:anywhere}.guestbook :global(.note-person span){display:block;font-size:11px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.guestbook :global([data-note-message]){white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7;margin:14px 0 18px;color:var(--ink)}.guestbook :global(.note-footer){display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:auto;font-size:10px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.voice-link svg,.board-refresh svg{transition:transform 180ms var(--ease-out)}.guestbook[data-in-view=true] :global(.guest-note){animation:note-drift 7s ease-in-out infinite alternate}.guestbook :global(.guest-note:nth-child(even)){animation-delay:-3s}.guestbook:is(:hover,:focus-within) :global(.guest-note){animation-play-state:paused}}
+@media(hover:hover) and (pointer:fine){.voice-link:hover svg{transform:translate(3px,-3px)}.board-refresh:hover svg{transform:rotate(35deg)}}
+@keyframes note-drift{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@media(max-width:1100px){.note-fields,.note-board{grid-template-columns:1fr}.google-review{grid-template-columns:32px minmax(0,1fr);gap:14px}.review-star{width:32px;height:32px}}
+@media(max-width:700px){.guest-voices section{padding-block:24px}.note-editor form{gap:14px}.guest-voices :is(h2,h3){font-size:30px}}
+</style>
+
+<style>
+.guest-voices:not(.notes-page) :global([data-note-message]){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.notes-page{border:0;margin:0}.notes-page .guestbook{border:0;padding:0}.notes-page .note-board{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;overflow:visible}
+.notes-page :global(.guest-note){animation:none!important;height:auto}.notes-page :global([data-note-message]){display:block;overflow:visible}
+.notes-pagination{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:30px;padding:18px 0;border-top:1px solid var(--ui-line);font-size:13px}
+.notes-pagination button{min-height:44px;padding:10px 18px;border:1px solid var(--ui-line);border-radius:24px;background:var(--ui-surface);color:var(--ink)}
+@media(max-width:1100px){.notes-page .note-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.notes-page .note-board{grid-template-columns:1fr}.notes-pagination{gap:12px}}
+</style>

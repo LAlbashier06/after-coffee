@@ -1,0 +1,72 @@
+[
+  {
+    "src": "/images/after-coffee-space.jpg",
+    "alt": "After Coffee lettering and a globe lamp on the shop’s terracotta wall",
+    "width": 960,
+    "height": 616,
+    "original": true
+  },
+  {
+    "src": "/images/place/window-seating",
+    "alt": "Window-side seating with round tables and wooden chairs",
+    "width": 3024,
+    "height": 4032,
+    "original": false
+  },
+  {
+    "src": "/images/place/wooden-tables",
+    "alt": "Wooden tables and benches leading toward the After Coffee counter",
+    "width": 3024,
+    "height": 4032,
+    "original": false
+  },
+  {
+    "src": "/images/place/coffee-counter",
+    "alt": "The After Coffee counter with an espresso machine and display shelves",
+    "width": 3024,
+    "height": 4032,
+    "original": false
+  },
+  {
+    "src": "/images/place/shelves-and-books",
+    "alt": "Books, a ceramic cup and a round wooden tray on the café shelves",
+    "width": 3024,
+    "height": 4032,
+    "original": false
+  },
+  {
+    "src": "/images/place/mirror-detail",
+    "alt": "A round mirror reflecting the After Coffee wall sign and seating",
+    "width": 3024,
+    "height": 4032,
+    "original": false
+  },
+  {
+    "src": "/images/place/outside-after",
+    "alt": "A wooden chair and small blue table outside After Coffee’s green wall",
+    "width": 3024,
+    "height": 4032,
+    "original": false
+  },
+  {
+    "src": "/images/place/display-shelf",
+    "alt": "A display shelf of packaged accessories and stickers inside After Coffee",
+    "width": 3024,
+    "height": 4032,
+    "original": false
+  },
+  {
+    "src": "/images/place/iced-drinks-at-the-window",
+    "alt": "Two iced drinks in glass cups on a tray, with the café interior behind them",
+    "width": 1536,
+    "height": 2048,
+    "original": false
+  },
+  {
+    "src": "/images/place/takeaway-and-pastry",
+    "alt": "A takeaway cup and pastry on a wooden tray beside the After Coffee wall sign",
+    "width": 1512,
+    "height": 2016,
+    "original": false
+  }
+]
